@@ -37,15 +37,55 @@ struct Args {
     #[arg(long)]
     no_auto_update: bool,
 }
-#[tokio::main]
-async fn main() {
-    if let Err(e) = start().await {
+struct TrayRequest {
+    url: String,
+    qr_url: String,
+    network: Arc<webdeck::network::Network>,
+    runtime: tokio::runtime::Handle,
+    shutdown: Arc<tokio::sync::Notify>,
+    config: Arc<ConfigStore>,
+}
+
+fn main() {
+    let args = Args::parse();
+    #[cfg(target_os = "macos")]
+    if !args.no_tray {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let runtime = tokio::runtime::Runtime::new().expect("tokio runtime");
+            if let Err(e) = runtime.block_on(start(args, Some(sender))) {
+                webdeck::desktop::report_error(&e.to_string());
+                std::process::exit(1);
+            }
+        });
+        let Ok(request) = receiver.recv() else {
+            webdeck::desktop::report_error("WebDeck backend stopped before the tray could start");
+            std::process::exit(1);
+        };
+        if let Err(e) = webdeck::desktop::run(
+            request.url,
+            request.qr_url,
+            request.network,
+            request.runtime,
+            request.shutdown.clone(),
+            request.config,
+        ) {
+            webdeck::desktop::report_error(&format!("Tray: {e}"));
+            request.shutdown.notify_one();
+            std::process::exit(1);
+        }
+        return;
+    }
+    let runtime = tokio::runtime::Runtime::new().expect("tokio runtime");
+    if let Err(e) = runtime.block_on(start(args, None)) {
         webdeck::desktop::report_error(&e.to_string());
         std::process::exit(1);
     }
 }
-async fn start() -> Result<()> {
-    let args = Args::parse();
+async fn start(
+    args: Args,
+    tray_sender: Option<std::sync::mpsc::Sender<TrayRequest>>,
+) -> Result<()> {
     let dir = args
         .config_dir
         .or_else(|| std::env::var_os("WEBDECK_CONFIG_DIR").map(PathBuf::from))
@@ -161,19 +201,30 @@ async fn start() -> Result<()> {
         let phone_network = network.clone();
         let handle = tokio::runtime::Handle::current();
         let tray_config = app.config.clone();
-        std::thread::spawn(move || {
-            if let Err(e) = webdeck::desktop::run(
+        if let Some(sender) = tray_sender {
+            let _ = sender.send(TrayRequest {
                 url,
                 qr_url,
-                phone_network,
-                handle,
-                notify.clone(),
-                tray_config,
-            ) {
-                webdeck::desktop::report_error(&format!("Tray: {e}"));
-                notify.notify_one();
-            }
-        });
+                network: phone_network,
+                runtime: handle,
+                shutdown: notify,
+                config: tray_config,
+            });
+        } else {
+            std::thread::spawn(move || {
+                if let Err(e) = webdeck::desktop::run(
+                    url,
+                    qr_url,
+                    phone_network,
+                    handle,
+                    notify.clone(),
+                    tray_config,
+                ) {
+                    webdeck::desktop::report_error(&format!("Tray: {e}"));
+                    notify.notify_one();
+                }
+            });
+        }
     }
     let signal = shutdown.clone();
     axum::serve(
