@@ -50,7 +50,9 @@ pub fn open(s: &str) -> Result<()> {
     let mut command = Process::new("rundll32.exe");
     #[cfg(windows)]
     command.args(["url.dll,FileProtocolHandler", s]);
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    let mut command = Process::new("open");
+    #[cfg(all(not(windows), not(target_os = "macos")))]
     let mut command = Process::new("xdg-open");
     #[cfg(not(windows))]
     command.arg(s);
