@@ -33,7 +33,7 @@ The server serves the production frontend from disk. Rebuild the frontend after 
 | Deck placement, gestures, polling, command feedback | `frontend/src/features/deck/` |
 | Settings and pairing presentation | `frontend/src/features/settings/`, `features/pairing/` |
 | Interface language | `frontend/locales/*.ts`, `tools/i18n`, translations helpers |
-| Shared visual tokens | `frontend/src/styles/tokens.css` |
+| Design tokens, semantic recipes, and generated utilities | `frontend/src/styles/recipes.css`, `frontend/src/styles/utility.generated.css` |
 | Server composition and route policy | `src/server.rs`, `src/server/` |
 | Accepted execution ownership and admission | `src/executor.rs` |
 | Command behavior and workflows | `runtime/src/` |

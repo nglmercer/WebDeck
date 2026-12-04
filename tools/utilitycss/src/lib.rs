@@ -417,6 +417,20 @@ pub fn compile_inputs_with_stylesheet(
     inputs: &[PathBuf],
     stylesheet: Option<&Path>,
 ) -> Result<UtilityBuild, UtilityCssError> {
+    compile_inputs_with_stylesheets(inputs, stylesheet, &[])
+}
+
+/// Compiles source utilities with authored stylesheets in explicit cascade positions.
+///
+/// The pre-stylesheet is the semantic-recipe layer and is emitted before generated utility
+/// rules. Post-stylesheets are emitted after generated utility rules in argument order, which
+/// preserves native normalization and integration overrides without bypassing the Rust
+/// stylesheet transformer.
+pub fn compile_inputs_with_stylesheets(
+    inputs: &[PathBuf],
+    stylesheet: Option<&Path>,
+    post_stylesheets: &[PathBuf],
+) -> Result<UtilityBuild, UtilityCssError> {
     let files = discover_sources(inputs)?;
     let stylesheet_content = stylesheet
         .map(|path| {
@@ -424,6 +438,12 @@ pub fn compile_inputs_with_stylesheet(
                 .map_err(|io| error(format!("cannot read {}: {io}", path.display())))
         })
         .transpose()?;
+    let mut post_contents = Vec::new();
+    for path in post_stylesheets {
+        let content = fs::read_to_string(path)
+            .map_err(|io| error(format!("cannot read {}: {io}", path.display())))?;
+        post_contents.push((path, content));
+    }
     let recipe_classes = stylesheet_content
         .as_deref()
         .map(semantic_recipe_classes)
@@ -459,6 +479,15 @@ pub fn compile_inputs_with_stylesheet(
         collect_diagnostics(transformed.diagnostics(), &mut diagnostics, &mut errors);
         if errors.is_empty() {
             css = format!("{}\n{css}", transformed.css().trim_end());
+        }
+    }
+    for (path, content) in post_contents {
+        let id = path.to_string_lossy().into_owned();
+        let input = StylesheetInput::new(SourceId::new(id.clone()), content).with_path(id);
+        let transformed = transform_stylesheet(&mut compiler, input);
+        collect_diagnostics(transformed.diagnostics(), &mut diagnostics, &mut errors);
+        if errors.is_empty() {
+            css = format!("{css}\n{}", transformed.css().trim_end());
         }
     }
     if !errors.is_empty() {
@@ -501,6 +530,37 @@ mod tests {
         assert!(build.css.contains(".rounded-lg{border-radius:0.5rem;}"));
         assert_eq!(build.sources, 2);
         assert!(build.diagnostics.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn post_stylesheets_are_emitted_after_generated_utilities_in_order() {
+        let root =
+            std::env::temp_dir().join(format!("webdeck-utilitycss-order-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let source = root.join("View.svelte");
+        fs::write(&source, r#"<div class="flex"></div>"#).unwrap();
+        let pre = root.join("pre.css");
+        let first = root.join("first.css");
+        let second = root.join("second.css");
+        fs::write(&pre, ".recipe { display: grid; }").unwrap();
+        fs::write(&first, "button { cursor: pointer; }").unwrap();
+        fs::write(&second, ".settings-shell { color: red; }").unwrap();
+
+        let build = compile_inputs_with_stylesheets(
+            std::slice::from_ref(&source),
+            Some(&pre),
+            &[first, second],
+        )
+        .unwrap();
+
+        let recipe = build.css.find(".recipe").unwrap();
+        let utility = build.css.find(".flex{display:flex;}").unwrap();
+        let base = build.css.find("button").unwrap();
+        let settings = build.css.find(".settings-shell").unwrap();
+        assert!(recipe < utility);
+        assert!(utility < base);
+        assert!(base < settings);
         fs::remove_dir_all(root).unwrap();
     }
 

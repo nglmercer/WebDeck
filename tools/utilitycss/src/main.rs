@@ -4,13 +4,16 @@
 
 use std::{fs, path::PathBuf, process::ExitCode};
 
-use webdeck_utilitycss::compile_inputs_with_stylesheet;
+use webdeck_utilitycss::compile_inputs_with_stylesheets;
 
-const USAGE: &str = "usage: webdeck-utilitycss --output <file> [--stylesheet <file>] [--check] <input>...\n\nInputs may be source files or directories. Supported extensions: html, js, jsx, ts, tsx, vue, svelte.";
+const USAGE: &str = "usage: webdeck-utilitycss --output <file> [--stylesheet <file>] [--post-stylesheet <file>]... [--check] <input>...\n\nInputs may be source files or directories. Supported extensions: html, js, jsx, ts, tsx, vue, svelte.";
 
-fn parse_args() -> Result<(PathBuf, Option<PathBuf>, bool, Vec<PathBuf>), String> {
+type CliArgs = (PathBuf, Option<PathBuf>, Vec<PathBuf>, bool, Vec<PathBuf>);
+
+fn parse_args() -> Result<CliArgs, String> {
     let mut output = None;
     let mut stylesheet = None;
+    let mut post_stylesheets = Vec::new();
     let mut check = false;
     let mut inputs = Vec::new();
     let mut args = std::env::args().skip(1);
@@ -26,6 +29,11 @@ fn parse_args() -> Result<(PathBuf, Option<PathBuf>, bool, Vec<PathBuf>), String
                     args.next().ok_or("--stylesheet requires a file")?,
                 ));
             }
+            "--post-stylesheet" => {
+                post_stylesheets.push(PathBuf::from(
+                    args.next().ok_or("--post-stylesheet requires a file")?,
+                ));
+            }
             "--check" => check = true,
             "--help" | "-h" => return Err(USAGE.to_owned()),
             _ if arg.starts_with('-') => return Err(format!("unknown option {arg}\n{USAGE}")),
@@ -36,12 +44,12 @@ fn parse_args() -> Result<(PathBuf, Option<PathBuf>, bool, Vec<PathBuf>), String
     if inputs.is_empty() {
         return Err(format!("missing input paths\n{USAGE}"));
     }
-    Ok((output, stylesheet, check, inputs))
+    Ok((output, stylesheet, post_stylesheets, check, inputs))
 }
 
 fn run() -> Result<(), String> {
-    let (output, stylesheet, check, inputs) = parse_args()?;
-    let build = compile_inputs_with_stylesheet(&inputs, stylesheet.as_deref())
+    let (output, stylesheet, post_stylesheets, check, inputs) = parse_args()?;
+    let build = compile_inputs_with_stylesheets(&inputs, stylesheet.as_deref(), &post_stylesheets)
         .map_err(|error| error.to_string())?;
     for diagnostic in &build.diagnostics {
         eprintln!("utilitycss warning: {}", diagnostic.text);

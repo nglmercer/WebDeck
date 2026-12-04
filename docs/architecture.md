@@ -38,8 +38,10 @@ above the recursive `Fields` fallback. `schema.ts` owns schema interpretation;
 providing endpoint functions. Generated contracts live in `lib/contracts.ts`.
 
 `Modal` and the shared `modal` action use native dialogs with explicit Tab cycling
-and focus restoration. Styling uses `styles/tokens.css` and `styles/base.css`; Vite emits
-`frontend/dist`. Both server and client contracts come from `contracts/v2.schema.json`.
+and focus restoration. Styling is compiled by the Rust utility pipeline: design tokens and semantic
+recipes live in `frontend/src/styles/recipes.css`, while `styles/base.css` and
+`features/settings/settings.css` are post-processed native-normalization inputs.
+The application imports only the generated stylesheet; Vite emits `frontend/dist`. Both server and client contracts come from `contracts/v2.schema.json`.
 `lib/messages.ts`, `lib/translations.ts`, and `lib/i18n.ts` separate stable UI copy,
 fallback/interpolation, and per-application reactive translation context.
 

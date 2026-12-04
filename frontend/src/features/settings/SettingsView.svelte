@@ -6,7 +6,6 @@
 
   import { tick } from 'svelte';
   import Icon from '../../components/Icon.svelte';
-  import './settings.css';
   import type { Editor } from '../editor/editor.svelte';
   import type { CatalogResponse } from '../../lib/contracts';
   import AppearanceSettings from './AppearanceSettings.svelte';
