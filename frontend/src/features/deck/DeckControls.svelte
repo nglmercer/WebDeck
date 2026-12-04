@@ -43,7 +43,7 @@
       data-guide="controls-menu"
       role="tablist"
       aria-label={t('deck.deckControls')}
-      class="control-tabs"
+      class="ui-tab-list"
     >
       {#each ['controls', 'help'] as tab}<button
           role="tab"
@@ -80,7 +80,7 @@
       id="controls-panel-controls"
       aria-labelledby="controls-tab-controls"
       hidden={interactions.help}
-      class="control-actions"
+      class="ui-action-grid"
     >
       <button
         data-guide="controls-navigation"
@@ -128,25 +128,3 @@
     </div>
   </Modal>
 {/if}
-
-<style>
-  .control-tabs {
-    display: flex;
-    gap: 6px;
-  }
-  .control-tabs button {
-    flex: 1;
-  }
-  .control-tabs [aria-selected='true'] {
-    background: var(--accent-surface);
-  }
-  .control-actions {
-    display: grid;
-    gap: 10px;
-  }
-  .control-actions button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-</style>

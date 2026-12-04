@@ -1192,7 +1192,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.6",
 ]
 
 [[package]]
@@ -6455,6 +6455,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "utilitycss-stylesheet"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "cssparser",
+ "utilitycss-compiler",
+ "utilitycss-css-ir",
+ "utilitycss-diagnostics",
+ "utilitycss-span",
+ "utilitycss-utilities",
+]
+
+[[package]]
 name = "utilitycss-syntax"
 version = "0.1.0"
 source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
@@ -6922,6 +6935,7 @@ dependencies = [
  "utilitycss-compiler",
  "utilitycss-diagnostics",
  "utilitycss-span",
+ "utilitycss-stylesheet",
 ]
 
 [[package]]

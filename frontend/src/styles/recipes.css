@@ -1,0 +1,95 @@
+/*
+ * Semantic recipes composed through tailwind-rs @apply.
+ * Keep selectors flat: cross-file class composition and nested CSS are unsupported.
+ * The `ui-` prefix is reserved for recipes and ignored by source utility extraction.
+ */
+
+.ui-icon-button {
+  @apply inline-flex min-h-11 w-11 items-center justify-center border-transparent bg-transparent p-2 [flex-shrink:0] hover:bg-[var(--surface-hover)];
+}
+
+.ui-dialog-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.ui-dialog-heading > h2 {
+  @apply m-0 text-[length:1.2rem];
+}
+
+.ui-action-row {
+  @apply flex justify-end gap-2;
+}
+
+.ui-action-row > button {
+  @apply flex-1;
+}
+
+.ui-tab-list {
+  @apply flex gap-[6px];
+}
+
+.ui-tab-list > button {
+  @apply flex-1;
+}
+
+.ui-tab-list > [aria-selected='true'] {
+  @apply bg-[var(--accent-surface)];
+}
+
+.ui-action-grid {
+  @apply grid gap-[10px];
+}
+
+.ui-action-grid > button {
+  @apply flex items-center gap-3;
+}
+
+.ui-toolbar-cluster {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+.ui-toolbar-button {
+  @apply inline-flex min-h-11 [flex-shrink:0] items-center justify-center gap-[6px] px-3 py-2 text-[length:0.85rem];
+}
+
+.ui-status-text {
+  @apply flex min-w-0 items-center gap-[6px] overflow-hidden text-ellipsis whitespace-nowrap text-[length:0.75rem] [color:var(--text-muted)];
+}
+
+.ui-menu-item {
+  @apply flex min-h-11 w-full items-center justify-start gap-[6px] border-0 bg-transparent px-3 py-2 text-[length:0.85rem];
+}
+
+.ui-menu-item:hover,
+.ui-menu-item:focus-visible {
+  background: var(--surface-hover);
+}
+
+.ui-sticky-actions {
+  @apply sticky;
+  bottom: -20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 16px 0;
+  margin-bottom: -20px;
+  z-index: 1;
+}
+
+.ui-requests-trigger {
+  @apply fixed bottom-[88px] right-4 z-[23] flex items-center gap-[10px] bg-[var(--surface)] shadow-[var(--shadow-dialog)];
+}
+
+.ui-requests-trigger > span {
+  background: var(--accent);
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+@media (max-width: 640px) {
+  .ui-toolbar-button {
+    @apply p-2 text-[length:0.75rem];
+  }
+
+  .ui-menu-item {
+    @apply p-2 text-[length:0.75rem];
+  }
+}

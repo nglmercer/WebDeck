@@ -14,9 +14,11 @@ use std::{
 use utilitycss_compiler::{CandidateInput, Compiler, CompilerConfig, SourceInput};
 use utilitycss_diagnostics::Severity;
 use utilitycss_span::SourceId;
+use utilitycss_stylesheet::{transform_stylesheet, StylesheetInput};
 
 const SOURCE_EXTENSIONS: &[&str] = &["html", "htm", "js", "jsx", "ts", "tsx", "vue", "svelte"];
 const IGNORED_DIRECTORIES: &[&str] = &[".git", "dist", "node_modules", "target"];
+const SEMANTIC_RECIPE_PREFIX: &str = "ui-";
 
 /// One formatted compiler diagnostic, already source-qualified when possible.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -57,6 +59,45 @@ fn severity_name(severity: Severity) -> &'static str {
         Severity::Warning => "warning",
         Severity::Note => "note",
         Severity::Help => "help",
+    }
+}
+
+fn format_diagnostic(diagnostic: &utilitycss_diagnostics::Diagnostic) -> String {
+    let location = match (diagnostic.source(), diagnostic.span()) {
+        (Some(source), Some(span)) => {
+            format!("{}:{}-{}", source.as_str(), span.start(), span.end())
+        }
+        (Some(source), None) => source.as_str().to_owned(),
+        (None, Some(span)) => format!("{}-{}", span.start(), span.end()),
+        (None, None) => String::new(),
+    };
+    format!(
+        "{}{}: {} [{}]",
+        if location.is_empty() {
+            String::new()
+        } else {
+            format!("{location}: ")
+        },
+        severity_name(diagnostic.severity()),
+        diagnostic.message(),
+        diagnostic.code().as_str(),
+    )
+}
+
+fn collect_diagnostics<'a>(
+    compiler_diagnostics: impl IntoIterator<Item = &'a utilitycss_diagnostics::Diagnostic>,
+    diagnostics: &mut Vec<UtilityDiagnostic>,
+    errors: &mut Vec<String>,
+) {
+    for diagnostic in compiler_diagnostics {
+        let text = format_diagnostic(diagnostic);
+        if diagnostic.severity() == Severity::Error {
+            errors.push(text.clone());
+        }
+        diagnostics.push(UtilityDiagnostic {
+            severity: diagnostic.severity(),
+            text,
+        });
     }
 }
 
@@ -137,6 +178,9 @@ fn push_token_candidates(
         }
         if token_start < cursor {
             let raw = &content[token_start..cursor];
+            if raw.starts_with(SEMANTIC_RECIPE_PREFIX) {
+                continue;
+            }
             if let Some(span) = utilitycss_span::Span::new(token_start as u32, cursor as u32) {
                 candidates.push(CandidateInput::new(raw, span));
             }
@@ -336,6 +380,18 @@ pub fn extract_static_candidates(content: &str, mode: StaticExtractionMode) -> V
 /// explicit candidate could not be lowered safely. Warnings remain available
 /// to the caller for reporting.
 pub fn compile_inputs(inputs: &[PathBuf]) -> Result<UtilityBuild, UtilityCssError> {
+    compile_inputs_with_stylesheet(inputs, None)
+}
+
+/// Compiles source utilities and prepends one authored stylesheet transformed by `@apply`.
+///
+/// The authored stylesheet is the semantic-recipe layer: its selectors are preserved, while each
+/// `@apply` directive is expanded through the same Rust utility and variant registry used by
+/// direct class candidates. Generated utility rules are appended after the authored recipes.
+pub fn compile_inputs_with_stylesheet(
+    inputs: &[PathBuf],
+    stylesheet: Option<&Path>,
+) -> Result<UtilityBuild, UtilityCssError> {
     let files = discover_sources(inputs)?;
     let mut compiler = Compiler::new(CompilerConfig::new());
     for file in &files {
@@ -357,40 +413,26 @@ pub fn compile_inputs(inputs: &[PathBuf]) -> Result<UtilityBuild, UtilityCssErro
     let output = compiler.build();
     let mut errors = Vec::new();
     let mut diagnostics = Vec::new();
-    for diagnostic in output.diagnostics().iter() {
-        let location = match (diagnostic.source(), diagnostic.span()) {
-            (Some(source), Some(span)) => {
-                format!("{}:{}-{}", source.as_str(), span.start(), span.end())
-            }
-            (Some(source), None) => source.as_str().to_owned(),
-            (None, Some(span)) => format!("{}-{}", span.start(), span.end()),
-            (None, None) => String::new(),
-        };
-        let text = format!(
-            "{}{}: {} [{}]",
-            if location.is_empty() {
-                String::new()
-            } else {
-                format!("{location}: ")
-            },
-            severity_name(diagnostic.severity()),
-            diagnostic.message(),
-            diagnostic.code().as_str(),
-        );
-        if diagnostic.severity() == Severity::Error {
-            errors.push(text.clone());
+    collect_diagnostics(output.diagnostics().iter(), &mut diagnostics, &mut errors);
+
+    let mut css = output.css().to_owned();
+    if let Some(path) = stylesheet {
+        let content = fs::read_to_string(path)
+            .map_err(|io| error(format!("cannot read {}: {io}", path.display())))?;
+        let id = path.to_string_lossy().into_owned();
+        let input = StylesheetInput::new(SourceId::new(id.clone()), content).with_path(id);
+        let transformed = transform_stylesheet(&mut compiler, input);
+        collect_diagnostics(transformed.diagnostics(), &mut diagnostics, &mut errors);
+        if errors.is_empty() {
+            css = format!("{}\n{css}", transformed.css().trim_end());
         }
-        diagnostics.push(UtilityDiagnostic {
-            severity: diagnostic.severity(),
-            text,
-        });
     }
     if !errors.is_empty() {
         return Err(error(errors.join("\n")));
     }
     let stats = output.stats();
     Ok(UtilityBuild {
-        css: output.css().to_owned(),
+        css,
         diagnostics,
         sources: stats.sources_scanned(),
         candidates: stats.unique_candidates(),
@@ -482,5 +524,62 @@ mod tests {
             .map(CandidateInput::raw)
             .collect::<Vec<_>>();
         assert_eq!(raws, ["z-24", "flex", "p-2"]);
+    }
+
+    #[test]
+    fn semantic_recipe_classes_are_not_utility_candidates() {
+        let candidates = extract_static_candidates(
+            r#"<button class="ui-action-row flex"></button>"#,
+            StaticExtractionMode::ClassAttributesAndConstants,
+        );
+
+        let raws = candidates
+            .iter()
+            .map(CandidateInput::raw)
+            .collect::<Vec<_>>();
+        assert_eq!(raws, ["flex"]);
+    }
+
+    #[test]
+    fn authored_apply_recipes_are_prepended_to_generated_utilities() {
+        let root =
+            std::env::temp_dir().join(format!("webdeck-utilitycss-apply-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let source = root.join("Component.svelte");
+        let recipes = root.join("recipes.css");
+        fs::write(&source, r#"<button class="ui-action-row flex"></button>"#).unwrap();
+        fs::write(
+            &recipes,
+            ".ui-action-row { @apply flex justify-end gap-2; }",
+        )
+        .unwrap();
+
+        let build =
+            compile_inputs_with_stylesheet(std::slice::from_ref(&source), Some(recipes.as_path()))
+                .unwrap();
+
+        assert!(build.css.starts_with(".ui-action-row{display:flex;"));
+        assert!(build.css.contains("justify-content:flex-end"));
+        assert!(build.css.contains(".flex{display:flex;}"));
+        assert!(build.diagnostics.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn unknown_apply_utilities_are_fatal_diagnostics() {
+        let root =
+            std::env::temp_dir().join(format!("webdeck-utilitycss-error-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let source = root.join("Component.svelte");
+        let recipes = root.join("recipes.css");
+        fs::write(&source, r#"<button class="flex"></button>"#).unwrap();
+        fs::write(&recipes, ".broken { @apply definitely-not-a-utility; }").unwrap();
+
+        let error =
+            compile_inputs_with_stylesheet(std::slice::from_ref(&source), Some(recipes.as_path()))
+                .unwrap_err();
+
+        assert!(error.to_string().contains("apply.unknown-utility"));
+        fs::remove_dir_all(root).unwrap();
     }
 }

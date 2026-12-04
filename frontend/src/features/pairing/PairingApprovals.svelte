@@ -215,7 +215,7 @@
 </script>
 
 {#if !visible && (shownRequests.length || upgrades.length)}
-  <button class="requests-trigger" onclick={() => (opened = true)}
+  <button class="ui-requests-trigger" onclick={() => (opened = true)}
     ><Icon name="devices" size={20} />{t('pairing.pendingPairingRequests')}<span
       >{shownRequests.length + upgrades.length}</span
     ></button
@@ -229,12 +229,12 @@
     width={$connectionInvitation ? '960px' : '560px'}
     {close}
   >
-    <div class="dialog-heading">
+    <div class="ui-dialog-heading">
       <h2>
         {t($connectionInvitation ? 'connections.connectDevice' : 'pairing.pendingPairingRequests')}
       </h2>
       <button
-        class="icon-button"
+        class="ui-icon-button"
         aria-label={t('common.close')}
         disabled={Boolean(working) || $connectionInvitation?.working}
         onclick={close}><Icon name="close" size={22} /></button
@@ -268,7 +268,7 @@
             <h3>{upgrade.device.name}</h3>
             <p>{t('connections.permissionRequestHelp')}</p>
             <p>{upgrade.capabilities.map((c) => t.message(capabilityNames[c] ?? c)).join(', ')}</p>
-            <div class="actions">
+            <div class="ui-action-row">
               <button
                 onclick={() =>
                   attempt(async () => {
@@ -354,7 +354,7 @@
               />
             </div>
             {#if tutorial}<p>{t('guides.library.example')}</p>{/if}
-            <div class="actions sticky-actions">
+            <div class="ui-action-row ui-sticky-actions">
               <button disabled={working !== ''} onclick={() => void reject(request)}
                 >{t('pairing.reject')}</button
               >
@@ -397,12 +397,6 @@
 {/if}
 
 <style>
-  .dialog-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
   h2,
   h3 {
     margin: 0;
@@ -415,13 +409,6 @@
   }
   button {
     min-height: 44px;
-  }
-  .icon-button {
-    width: 44px;
-    display: grid;
-    place-items: center;
-    padding: 8px;
-    background: transparent;
   }
   .steps {
     display: flex;
@@ -529,23 +516,6 @@
     margin: -8px 0 0;
     font-variant-numeric: tabular-nums;
   }
-  .actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-  .actions button {
-    flex: 1;
-  }
-  .sticky-actions {
-    position: sticky;
-    bottom: -20px;
-    background: var(--surface);
-    border-top: 1px solid var(--border-subtle);
-    padding: 16px 0;
-    margin-bottom: -20px;
-    z-index: 1;
-  }
   .empty {
     min-height: 250px;
     display: flex;
@@ -557,22 +527,6 @@
   }
   .empty p {
     margin: 0;
-  }
-  .requests-trigger {
-    position: fixed;
-    right: 16px;
-    bottom: 88px;
-    z-index: 23;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--surface);
-    box-shadow: var(--shadow-dialog);
-  }
-  .requests-trigger span {
-    background: var(--accent);
-    border-radius: 20px;
-    padding: 2px 8px;
   }
   @media (max-width: 680px) {
     .connection-layout.with-invitation {

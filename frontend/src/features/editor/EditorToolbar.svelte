@@ -151,14 +151,14 @@
   }}
 />
 <section data-tour="editor" class="editor-toolbar" aria-label={t('editor.deckEditor')}>
-  <div class="editor-context">
+  <div class="editor-context ui-toolbar-cluster">
     <Icon name={isFolder ? 'folder' : 'grid'} size={22} />
     <div class="editor-title" class:folder-context={isFolder}>
       {#if editing}<span class="context-label"
           >{t(isFolder ? 'editor.folder' : 'editor.editing')}</span
         >{/if}
       {#if renaming}
-        <div class="rename-row">
+        <div class="rename-row ui-toolbar-cluster">
           <input
             bind:this={nameInput}
             data-guide="folder-name"
@@ -189,12 +189,12 @@
             }}
           />
           <button
-            class="icon-button"
+            class="ui-icon-button"
             aria-label={t('editor.confirmFolderName')}
             onclick={() => confirmRename(true)}><Icon name="check" size={18} /></button
           >
           <button
-            class="icon-button"
+            class="ui-icon-button"
             data-rename-cancel
             aria-label={t('editor.cancelRename')}
             onclick={cancelRename}><Icon name="close" size={18} /></button
@@ -204,11 +204,11 @@
             >{t('editor.invalidFolderName')}</span
           >{/if}
       {:else}
-        <div class="name-row">
+        <div class="name-row ui-toolbar-cluster">
           <strong class="folder-title" title={current.label}>{current.label}</strong>
           {#if editing && isFolder}<button
               bind:this={renameButton}
-              class="icon-button rename-button"
+              class="ui-icon-button rename-button"
               data-guide="rename-folder"
               aria-label={t('editor.renameFolder')}
               onclick={beginRename}><Icon name="edit" size={16} /></button
@@ -217,32 +217,32 @@
       {/if}
     </div>
   </div>
-  <div class="status-area" data-guide="editor-save">
+  <div class="status-area ui-toolbar-cluster" data-guide="editor-save">
     {#if editing || editor.dirty}<span
-        class="save-status"
+        class="save-status ui-status-text"
         data-state={saveState}
         role="status"
         aria-label={t('editor.saveStatus')}
         title={saveText}><span id="deck-save-status">{saveText}</span></span
       >{/if}
     {#if editing && editor.dirty}<button
-        class="primary save-action"
+        class="primary save-action ui-toolbar-button"
         aria-describedby="deck-save-status"
         disabled={editor.saving}
         onclick={() => run(save)}>{t(common.save)}</button
       >{/if}
     {#if editing && editor.canUndoDeletion}<button
-        class="icon-button"
+        class="ui-icon-button"
         aria-label={t('editor.undoDeletion')}
         title={t('editor.removedFromYourDraft')}
         onclick={() => editor.undoDeletion()}><Icon name="back" size={18} /></button
       >{/if}
   </div>
-  <div class="editor-actions">
+  <div class="editor-actions ui-toolbar-cluster">
     {#if editing}
-      <div class="secondary-actions">
+      <div class="secondary-actions ui-toolbar-cluster">
         <button
-          class="icon-button"
+          class="ui-icon-button"
           aria-label={t(isFolder ? 'editor.folderSettings' : 'actions.deckSettings')}
           onclick={() => run(settings)}><Icon name="settings" size={20} /></button
         >
@@ -250,7 +250,7 @@
           <button
             bind:this={menuButton}
             data-guide="folder-actions"
-            class="icon-button"
+            class="ui-icon-button"
             aria-label={t(isFolder ? 'editor.folderActions' : 'editor.deckActions')}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
@@ -275,13 +275,13 @@
                   closeMenu();
               }}
             >
-              <button role="menuitem" tabindex="-1" onclick={() => run(add)}
+              <button class="ui-menu-item" role="menuitem" tabindex="-1" onclick={() => run(add)}
                 ><Icon name="folder" size={18} />{t('editor.newFolder')}</button
               >
               {#if isFolder}<button
                   role="menuitem"
                   tabindex="-1"
-                  class="danger"
+                  class="danger ui-menu-item"
                   onclick={() => {
                     closeMenu();
                     deleting = true;
@@ -291,13 +291,13 @@
         </div>
       </div>
       <button
-        class="primary done"
+        class="primary done ui-toolbar-button"
         data-guide="editing-done"
         aria-describedby={editor.saving ? 'deck-save-status' : undefined}
         disabled={editor.saving}
         onclick={() => run(done)}>{t(common.done)}</button
       >
-    {:else}<button class="done" onclick={done}
+    {:else}<button class="done ui-toolbar-button" onclick={done}
         ><Icon name="edit" size={18} />{t(common.edit)}</button
       >{/if}
   </div>
@@ -345,17 +345,6 @@
     border: 1px solid #ffffff20;
     border-radius: 14px;
   }
-  .editor-context,
-  .name-row,
-  .rename-row,
-  .status-area,
-  .editor-actions,
-  .secondary-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
   .editor-context {
     flex: 1;
   }
@@ -393,15 +382,7 @@
     max-width: 45%;
   }
   .save-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-muted);
-    font-size: 0.75rem;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .save-status > span {
     min-width: 0;
@@ -425,25 +406,6 @@
   }
   .save-status[data-state='error']::before {
     background: #f28b94;
-  }
-  .editor-toolbar button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 44px;
-    flex-shrink: 0;
-    padding: 8px 12px;
-    font-size: 0.85rem;
-  }
-  .editor-toolbar .icon-button {
-    width: 44px;
-    padding: 8px;
-    background: transparent;
-    border-color: transparent;
-  }
-  .editor-toolbar .icon-button:hover {
-    background: var(--surface-hover);
   }
   .rename-row input {
     min-width: 0;
@@ -469,17 +431,6 @@
     border: 1px solid #ffffff25;
     border-radius: 12px;
     box-shadow: 0 8px 24px #0004;
-  }
-  .actions-menu button {
-    display: flex;
-    width: 100%;
-    justify-content: flex-start;
-    border: 0;
-    background: transparent;
-  }
-  .actions-menu button:hover,
-  .actions-menu button:focus-visible {
-    background: var(--surface-hover);
   }
   @media (max-width: 640px) {
     .editor-toolbar {
@@ -518,10 +469,6 @@
     .done {
       grid-area: 1 / 2;
       justify-self: end;
-    }
-    .editor-toolbar button {
-      font-size: 0.75rem;
-      padding: 8px;
     }
     .rename-row {
       gap: 0;

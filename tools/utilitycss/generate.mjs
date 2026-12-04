@@ -23,8 +23,13 @@ try {
   run(binary, [
     '--output',
     compiled,
+    '--stylesheet',
+    'frontend/src/styles/recipes.css',
     'frontend/src/components/Modal.svelte',
     'frontend/src/features/learn/GuideButton.svelte',
+    'frontend/src/features/deck/DeckControls.svelte',
+    'frontend/src/features/editor/EditorToolbar.svelte',
+    'frontend/src/features/pairing/PairingApprovals.svelte',
     'frontend/src/components/NumberField.svelte',
     'frontend/src/components/SwitchField.svelte',
     'frontend/src/features/settings',

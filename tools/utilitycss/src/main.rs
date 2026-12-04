@@ -4,12 +4,13 @@
 
 use std::{fs, path::PathBuf, process::ExitCode};
 
-use webdeck_utilitycss::compile_inputs;
+use webdeck_utilitycss::compile_inputs_with_stylesheet;
 
-const USAGE: &str = "usage: webdeck-utilitycss --output <file> [--check] <input>...\n\nInputs may be source files or directories. Supported extensions: html, js, jsx, ts, tsx, vue, svelte.";
+const USAGE: &str = "usage: webdeck-utilitycss --output <file> [--stylesheet <file>] [--check] <input>...\n\nInputs may be source files or directories. Supported extensions: html, js, jsx, ts, tsx, vue, svelte.";
 
-fn parse_args() -> Result<(PathBuf, bool, Vec<PathBuf>), String> {
+fn parse_args() -> Result<(PathBuf, Option<PathBuf>, bool, Vec<PathBuf>), String> {
     let mut output = None;
+    let mut stylesheet = None;
     let mut check = false;
     let mut inputs = Vec::new();
     let mut args = std::env::args().skip(1);
@@ -18,6 +19,11 @@ fn parse_args() -> Result<(PathBuf, bool, Vec<PathBuf>), String> {
             "--output" => {
                 output = Some(PathBuf::from(
                     args.next().ok_or("--output requires a file")?,
+                ));
+            }
+            "--stylesheet" => {
+                stylesheet = Some(PathBuf::from(
+                    args.next().ok_or("--stylesheet requires a file")?,
                 ));
             }
             "--check" => check = true,
@@ -30,12 +36,13 @@ fn parse_args() -> Result<(PathBuf, bool, Vec<PathBuf>), String> {
     if inputs.is_empty() {
         return Err(format!("missing input paths\n{USAGE}"));
     }
-    Ok((output, check, inputs))
+    Ok((output, stylesheet, check, inputs))
 }
 
 fn run() -> Result<(), String> {
-    let (output, check, inputs) = parse_args()?;
-    let build = compile_inputs(&inputs).map_err(|error| error.to_string())?;
+    let (output, stylesheet, check, inputs) = parse_args()?;
+    let build = compile_inputs_with_stylesheet(&inputs, stylesheet.as_deref())
+        .map_err(|error| error.to_string())?;
     for diagnostic in &build.diagnostics {
         eprintln!("utilitycss warning: {}", diagnostic.text);
     }
