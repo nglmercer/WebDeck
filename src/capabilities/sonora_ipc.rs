@@ -78,7 +78,9 @@ pub fn default_socket_path() -> Result<PathBuf> {
             "Sonora's control socket is not supported on this platform yet",
         ));
     }
+    #[cfg(not(target_os = "macos"))]
     let runtime = std::env::var_os("XDG_RUNTIME_DIR");
+    #[cfg(not(target_os = "macos"))]
     let cache = std::env::var_os("XDG_CACHE_HOME")
         .filter(|dir| !dir.is_empty())
         .map(PathBuf::from)
@@ -92,7 +94,32 @@ pub fn default_socket_path() -> Result<PathBuf> {
                 }
             })
         });
+    #[cfg(target_os = "macos")]
+    return macos_private_temp_dir().map(|dir| dir.join(SOCKET));
+    #[cfg(not(target_os = "macos"))]
     socket_path(runtime.as_deref(), cache.as_deref(), false)
+}
+
+/// The per-user temporary folder macOS keeps under `/var/folders`. Sonora asks the system for
+/// this folder rather than reading `TMPDIR`, so WebDeck must resolve the same path.
+#[cfg(target_os = "macos")]
+fn macos_private_temp_dir() -> Result<PathBuf> {
+    use std::{ffi::OsString, os::unix::ffi::OsStringExt as _};
+
+    let mut buffer = vec![0u8; libc::PATH_MAX as usize];
+    // SAFETY: confstr writes at most `buffer.len()` bytes into the buffer it is given.
+    let length = unsafe {
+        libc::confstr(
+            libc::_CS_DARWIN_USER_TEMP_DIR,
+            buffer.as_mut_ptr().cast(),
+            buffer.len(),
+        )
+    };
+    if length == 0 || length > buffer.len() {
+        return Err(Error::execution());
+    }
+    buffer.truncate(length - 1);
+    Ok(OsString::from_vec(buffer).into())
 }
 
 /// Encodes a request as the line Sonora reads. Refuses what a plugin must not send: the
