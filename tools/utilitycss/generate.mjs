@@ -1,13 +1,14 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const check = process.argv.includes('--check');
 const output = join(root, 'frontend/src/styles/utility.generated.css');
-const binary = join(root, 'target/debug', process.platform === 'win32' ? 'webdeck-utilitycss.exe' : 'webdeck-utilitycss');
+const targetDir = process.env.CARGO_TARGET_DIR ? resolve(root, process.env.CARGO_TARGET_DIR) : join(root, 'target');
+const binary = join(targetDir, 'debug', process.platform === 'win32' ? 'webdeck-utilitycss.exe' : 'webdeck-utilitycss');
 
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
