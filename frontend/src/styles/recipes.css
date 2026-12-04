@@ -57,7 +57,8 @@
 }
 
 .ui-menu-item {
-  @apply flex min-h-11 w-full items-center justify-start gap-[6px] border-0 bg-transparent px-3 py-2 text-[length:0.85rem];
+  @apply flex min-h-11 w-full items-center justify-start gap-[6px] bg-transparent px-3 py-2 text-[length:0.85rem];
+  border: 0;
 }
 
 .ui-menu-item:hover,
@@ -91,5 +92,290 @@
 
   .ui-menu-item {
     @apply p-2 text-[length:0.75rem];
+  }
+}
+
+/* Deck tile recipes. Dynamic custom properties stay explicit because uploaded themes control them. */
+.deck-grid {
+  @apply grid w-full content-start touch-manipulation;
+  grid-auto-rows: var(--button-height, 140px);
+  min-height: calc(100dvh - 32px);
+}
+
+.deck-button {
+  @apply flex min-w-0 flex-col items-center justify-center gap-2 overflow-hidden p-3;
+  border: 0;
+  background: var(--button-color, #242424);
+  color: var(--button-foreground, var(--text));
+  border-radius: var(--button-radius, 8px);
+}
+
+.deck-button:hover {
+  filter: brightness(1.12);
+  background: var(--button-color, #242424);
+}
+
+.deck-button .button-icon {
+  font-size: var(--icon-size, 42px);
+  line-height: 1.2;
+}
+
+.deck-button img {
+  width: var(--icon-size, 42px);
+  height: var(--icon-size, 42px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.deck-button > span:not(.button-icon) {
+  @apply max-w-full text-center text-[length:0.9rem] [overflow-wrap:anywhere];
+}
+
+.deck-button small {
+  font-size: 0.7rem;
+}
+
+.deck-button small:empty {
+  @apply hidden;
+}
+
+.deck-button.blank {
+  @apply bg-transparent;
+}
+
+.deck-button small.completed,
+.deck-button small.failed {
+  padding: 2px 6px;
+  border-radius: var(--radius-control);
+}
+
+.deck-button small.completed {
+  color: var(--success-text);
+  background: var(--success-surface);
+}
+
+.deck-button small.failed {
+  color: var(--error-text);
+  background: var(--error-surface);
+}
+
+.metric-value {
+  @apply max-w-full font-medium [overflow-wrap:anywhere];
+  font-size: clamp(0.75rem, 3vw, 1.7rem);
+  font-variant-numeric: tabular-nums;
+}
+
+progress {
+  width: 80%;
+  height: 4px;
+  accent-color: currentColor;
+}
+
+.hidden-label {
+  @apply hidden;
+}
+
+.add {
+  @apply bg-transparent;
+  border: 1px dashed #ffffff30;
+  font-size: 1.5rem;
+}
+
+.add span {
+  font-size: 0.8rem;
+}
+
+.deck-cell {
+  @apply relative h-full min-w-0;
+}
+
+.deck-cell > .deck-button {
+  @apply h-full w-full;
+}
+
+.empty-cell {
+  @apply h-full w-full;
+}
+
+.empty-cell {
+  background: #ffffff04;
+  border: 1px solid #ffffff0b;
+  border-radius: var(--button-radius, 8px);
+}
+
+.cell-actions {
+  @apply absolute z-2 flex gap-1;
+  top: 6px;
+  right: 6px;
+}
+
+.cell-actions button {
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  min-height: 0;
+  background: #10121eee;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+  color: white;
+}
+
+.deck-grid.editing .deck-cell > .deck-button {
+  outline: 1px solid #a99aff60;
+  outline-offset: -1px;
+}
+
+.deck-button .button-icon svg {
+  width: var(--icon-size, 42px);
+  height: var(--icon-size, 42px);
+  max-width: 100%;
+}
+
+.deck-button.active {
+  outline: 3px solid var(--button-foreground);
+  outline-offset: -5px;
+}
+
+.deck-grid.master-layout {
+  @apply min-h-0;
+}
+
+.master-layout .deck-cell > .deck-button {
+  height: calc(100% - var(--deck-label-height, 28px));
+  padding: 12px;
+  border-radius: var(--button-radius, 20px);
+  box-shadow: 0 1px 3px #0003;
+}
+
+.master-layout .buttontext {
+  @apply mt-[6px] block text-center leading-[1.2] [overflow-wrap:anywhere];
+  color: #b3b3b3;
+  font-size: max(12px, calc(12px / var(--deck-scale, 1)));
+  overflow: hidden;
+  white-space: normal;
+  max-height: max(34px, calc(28px / var(--deck-scale, 1)));
+}
+
+.master-layout .empty-cell {
+  @apply bg-transparent;
+  border: 0;
+}
+
+.master-layout .deck-button:hover {
+  transform: translateY(-1px);
+}
+
+.master-layout .deck-button .button-icon,
+.master-layout .deck-button img {
+  max-height: 65%;
+}
+
+.master-layout .metric-title,
+.master-layout .metric-value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.master-layout progress {
+  @apply absolute h-[1px] w-[1px] overflow-hidden;
+  clip-path: inset(50%);
+}
+
+.master-layout .button-icon {
+  @apply flex items-center justify-center;
+  width: min(var(--icon-size, 42px), 100%);
+  height: min(var(--icon-size, 42px), 65%);
+}
+
+.master-layout .button-icon svg {
+  @apply h-full w-full;
+}
+
+.row-range {
+  @apply flex flex-wrap items-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.deck-scroll {
+  @apply w-full overflow-x-auto;
+}
+
+.deck-scroll.fitted {
+  @apply flex justify-start overflow-hidden;
+}
+
+.deck-scroll.touch-deck {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.fitted > .deck-grid {
+  @apply [flex-shrink:0];
+}
+
+.deck-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .deck-grid {
+    min-height: calc(100dvh - 16px);
+  }
+
+  .deck-button {
+    @apply gap-[6px] p-2;
+  }
+
+  .deck-button > span:not(.button-icon) {
+    font-size: 0.75rem;
+  }
+
+  .button-icon {
+    @apply max-w-full overflow-hidden;
+  }
+}
+
+@media (pointer: coarse) {
+  .cell-actions {
+    @apply hidden;
+  }
+
+  .cell-actions button {
+    width: calc(45px / var(--deck-scale, 1));
+    height: calc(45px / var(--deck-scale, 1));
+  }
+
+  .master-layout .buttontext {
+    font-size: 12px;
+    line-height: 1.25;
+    max-height: 48px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .master-layout .deck-button .button-icon {
+    @apply max-w-full;
+  }
+
+  .master-layout .deck-button .button-icon svg {
+    @apply max-w-full;
+  }
+
+  .cell-actions.folder-navigation {
+    @apply flex;
+    top: auto;
+    bottom: 0;
+    right: 0;
+  }
+
+  .cell-actions.folder-navigation > button + button {
+    @apply hidden;
+  }
+
+  .deck-cell:has(.folder-navigation) > .buttontext {
+    padding-right: 45px;
   }
 }

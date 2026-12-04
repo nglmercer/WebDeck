@@ -7,6 +7,7 @@
 #![forbid(unsafe_code)]
 
 use std::{
+    collections::HashSet,
     fmt, fs,
     path::{Path, PathBuf},
 };
@@ -159,6 +160,30 @@ pub fn discover_sources(inputs: &[PathBuf]) -> Result<Vec<PathBuf>, UtilityCssEr
     files.sort();
     files.dedup();
     Ok(files)
+}
+
+fn semantic_recipe_classes(content: &str) -> HashSet<String> {
+    let bytes = content.as_bytes();
+    let mut classes = HashSet::new();
+    let mut cursor = 0;
+    while cursor + 1 < bytes.len() {
+        if bytes[cursor] != b'.'
+            || !(bytes[cursor + 1].is_ascii_alphabetic() || bytes[cursor + 1] == b'_')
+        {
+            cursor += 1;
+            continue;
+        }
+        let start = cursor + 1;
+        let mut end = start;
+        while end < bytes.len()
+            && (bytes[end].is_ascii_alphanumeric() || matches!(bytes[end], b'_' | b'-'))
+        {
+            end += 1;
+        }
+        classes.insert(content[start..end].to_owned());
+        cursor = end;
+    }
+    classes
 }
 
 fn push_token_candidates(
@@ -393,6 +418,16 @@ pub fn compile_inputs_with_stylesheet(
     stylesheet: Option<&Path>,
 ) -> Result<UtilityBuild, UtilityCssError> {
     let files = discover_sources(inputs)?;
+    let stylesheet_content = stylesheet
+        .map(|path| {
+            fs::read_to_string(path)
+                .map_err(|io| error(format!("cannot read {}: {io}", path.display())))
+        })
+        .transpose()?;
+    let recipe_classes = stylesheet_content
+        .as_deref()
+        .map(semantic_recipe_classes)
+        .unwrap_or_default();
     let mut compiler = Compiler::new(CompilerConfig::new());
     for file in &files {
         let content = fs::read_to_string(file)
@@ -405,7 +440,8 @@ pub fn compile_inputs_with_stylesheet(
             }
             _ => StaticExtractionMode::ConstantsOnly,
         };
-        let candidates = extract_static_candidates(input.content(), extraction_mode);
+        let mut candidates = extract_static_candidates(input.content(), extraction_mode);
+        candidates.retain(|candidate| !recipe_classes.contains(candidate.raw()));
         compiler
             .update_source_with_candidates(input, candidates)
             .map_err(|compile| error(format!("{}: {compile}", file.display())))?;
@@ -416,9 +452,7 @@ pub fn compile_inputs_with_stylesheet(
     collect_diagnostics(output.diagnostics().iter(), &mut diagnostics, &mut errors);
 
     let mut css = output.css().to_owned();
-    if let Some(path) = stylesheet {
-        let content = fs::read_to_string(path)
-            .map_err(|io| error(format!("cannot read {}: {io}", path.display())))?;
+    if let Some((path, content)) = stylesheet.zip(stylesheet_content) {
         let id = path.to_string_lossy().into_owned();
         let input = StylesheetInput::new(SourceId::new(id.clone()), content).with_path(id);
         let transformed = transform_stylesheet(&mut compiler, input);
@@ -561,6 +595,25 @@ mod tests {
         assert!(build.css.starts_with(".ui-action-row{display:flex;"));
         assert!(build.css.contains("justify-content:flex-end"));
         assert!(build.css.contains(".flex{display:flex;}"));
+        assert!(build.diagnostics.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn authored_recipe_names_are_not_scanned_as_utilities() {
+        let root =
+            std::env::temp_dir().join(format!("webdeck-utilitycss-names-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let source = root.join("Component.svelte");
+        let recipes = root.join("recipes.css");
+        fs::write(&source, r#"<span class="hidden-label flex"></span>"#).unwrap();
+        fs::write(&recipes, ".hidden-label { @apply hidden; }").unwrap();
+
+        let build =
+            compile_inputs_with_stylesheet(std::slice::from_ref(&source), Some(recipes.as_path()))
+                .unwrap();
+
+        assert!(build.css.contains(".hidden-label{display:none;}"));
         assert!(build.diagnostics.is_empty());
         fs::remove_dir_all(root).unwrap();
     }

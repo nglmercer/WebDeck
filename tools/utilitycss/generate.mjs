@@ -28,6 +28,8 @@ try {
     'frontend/src/components/Modal.svelte',
     'frontend/src/features/learn/GuideButton.svelte',
     'frontend/src/features/deck/DeckControls.svelte',
+    'frontend/src/features/deck/DeckView.svelte',
+    'frontend/src/features/deck/ButtonContent.svelte',
     'frontend/src/features/editor/EditorToolbar.svelte',
     'frontend/src/features/pairing/PairingApprovals.svelte',
     'frontend/src/components/NumberField.svelte',
