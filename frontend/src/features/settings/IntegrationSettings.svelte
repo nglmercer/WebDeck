@@ -134,16 +134,24 @@
   }
 </script>
 
-<div id="settings-integrations" class="settings-page">
-  <div class="settings-page-heading"><h2>{t('settings.integrations')}</h2></div>
+<div id="settings-integrations" class="settings-page flex min-w-0 flex-col gap-5">
+  <div class="settings-page-heading">
+    <h2
+      class="m-0 text-[length:1.35rem] font-semibold tracking-[-0.02em] max-[800px]:text-[length:1.2rem]"
+    >
+      {t('settings.integrations')}
+    </h2>
+  </div>
   {#if checking || connecting}<p id="integration-work-status">
       {checking ? t('integrations.checkingConnection') : t('integrations.preparingAuthorization')}
     </p>{/if}
   {#if statusError}<p role="alert">{t.message(statusError)}</p>{/if}
-  {#if changed}<p class="integration-warning">
+  {#if changed}<p
+      class="integration-warning rounded-[var(--radius-control)] bg-[var(--warning-surface)] p-[var(--space-3)] text-[var(--warning-text)]"
+    >
       {t('integrations.changed')}
     </p>{/if}
-  <div class="integration-layout">
+  <div class="integration-layout grid grid-cols-2 items-start gap-5 max-[1100px]:grid-cols-1">
     <SettingsCard id="guide-obs" title={t('integrations.obs')} icon="monitor">
       <p aria-label={t('integrations.obsConnectionStatus')} role="status">
         <StatusBadge
@@ -270,23 +278,3 @@
   </div>
   <p>{t('settings.updatesDisabled')}</p>
 </div>
-
-<style>
-  .integration-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: start;
-  }
-  @media (max-width: 1100px) {
-    .integration-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .integration-warning {
-    color: var(--warning-text);
-    background: var(--warning-surface);
-    padding: var(--space-3);
-    border-radius: var(--radius-control);
-  }
-</style>

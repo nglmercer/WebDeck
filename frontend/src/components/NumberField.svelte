@@ -26,14 +26,29 @@
   } = $props();
   const errorId = `number-${id()}`;
   let error = $state(false);
+
+  const FIELD_CLASSES = 'min-w-0';
+  const LABEL_CLASSES = 'flex-row items-baseline gap-1';
+  const UNIT_CLASSES = 'ml-1 text-[var(--text-muted)]';
+  const WITH_CONTROLS_CLASSES =
+    'flex overflow-hidden rounded-[7px] border border-solid border-[var(--border-subtle)] bg-[var(--canvas)] focus-within:[outline:2px_solid_var(--accent)] focus-within:[outline-offset:2px]';
+  const CONTROL_INPUT_CLASSES =
+    'min-w-0 rounded-none border-0 px-0.5 py-2 text-center [appearance:textfield] [-moz-appearance:textfield] focus-visible:[outline-offset:-3px]';
+  const CONTROL_BUTTON_CLASSES =
+    'min-h-11 min-w-9 [flex:0_0_36px] rounded-none border-0 bg-transparent p-2 hover:bg-[var(--surface-hover)] focus-visible:[outline-offset:-3px]';
+  const ERROR_CLASSES = 'm-0 text-[length:0.85rem] text-[var(--error-text)]';
 </script>
 
-<div class="number-field">
-  <label for={errorId + '-input'}
-    >{label}{#if unit}<span class="unit">{unit}</span>{/if}</label
+<div class={`number-field ${FIELD_CLASSES}`}>
+  <label class={LABEL_CLASSES} for={errorId + '-input'}
+    >{label}{#if unit}<span class={`unit ${UNIT_CLASSES}`}>{unit}</span>{/if}</label
   >
-  <div class="number-input" class:with-controls={controls}>
+  <div
+    class={`number-input ${controls ? WITH_CONTROLS_CLASSES : ''}`}
+    class:with-controls={controls}
+  >
     {#if controls}<button
+        class={CONTROL_BUTTON_CLASSES}
         type="button"
         aria-label={t('editor.decreaseValue', { label })}
         disabled={value <= min}
@@ -44,6 +59,7 @@
         }}>−</button
       >{/if}
     <input
+      class={controls ? CONTROL_INPUT_CLASSES : ''}
       id={errorId + '-input'}
       type="number"
       {value}
@@ -61,6 +77,7 @@
       }}
     />
     {#if controls}<button
+        class={CONTROL_BUTTON_CLASSES}
         type="button"
         aria-label={t('editor.increaseValue', { label })}
         disabled={value >= max}
@@ -72,68 +89,6 @@
       >{/if}
   </div>
 </div>
-{#if error}<p id={errorId} class="field-error">
+{#if error}<p id={errorId} class={`field-error ${ERROR_CLASSES}`}>
     {t(common.numberBounds, { min, max })}
   </p>{/if}
-
-<style>
-  .number-field {
-    min-width: 0;
-  }
-  .number-field label {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 4px;
-  }
-  .unit {
-    margin-left: 4px;
-    color: var(--text-muted);
-  }
-  .with-controls {
-    display: flex;
-    border: 1px solid var(--border-subtle);
-    border-radius: 7px;
-    overflow: hidden;
-    background: var(--canvas);
-  }
-  .with-controls input {
-    text-align: center;
-    min-width: 0;
-    border: 0;
-    border-radius: 0;
-    padding: 8px 2px;
-    appearance: textfield;
-    -moz-appearance: textfield;
-  }
-  .with-controls input::-webkit-inner-spin-button,
-  .with-controls input::-webkit-outer-spin-button {
-    appearance: none;
-    margin: 0;
-  }
-  .with-controls button {
-    flex: 0 0 36px;
-    padding: 8px;
-    min-height: 44px;
-    min-width: 36px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  .with-controls button:hover {
-    background: var(--surface-hover);
-  }
-  .with-controls:focus-within {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .with-controls input:focus-visible,
-  .with-controls button:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .field-error {
-    color: var(--error-text);
-    font-size: 0.85rem;
-    margin: 0;
-  }
-</style>

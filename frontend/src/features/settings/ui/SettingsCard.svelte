@@ -16,45 +16,22 @@
     description?: string;
     actions?: Snippet;
   } = $props();
+
+  const CARD_CLASSES =
+    'min-w-0 max-w-none m-0 p-5 max-[600px]:p-4 bg-[var(--surface)] border border-solid border-[var(--border-subtle)] rounded-[10px]';
+  const HEADING_CLASSES = 'flex items-center gap-2.5 mb-4';
+  const TITLE_CLASSES = 'flex-1 m-0 text-[length:0.95rem] font-semibold';
+  const DESCRIPTION_CLASSES = '[margin:-4px_0_16px]';
 </script>
 
-<section class="settings-card" {id}>
-  <div class="settings-card-heading">
+<section class={`settings-card ${CARD_CLASSES}`} {id}>
+  <div class={HEADING_CLASSES}>
     {#if icon}<Icon name={icon} size={20} />{/if}
-    <h3>{title}</h3>
+    <h3 class={TITLE_CLASSES}>{title}</h3>
     {@render actions?.()}
   </div>
-  {#if description}<p class="settings-card-description">{description}</p>{/if}
+  {#if description}<p class={`settings-card-description ${DESCRIPTION_CLASSES}`}>
+      {description}
+    </p>{/if}
   {@render children()}
 </section>
-
-<style>
-  .settings-card {
-    min-width: 0;
-    margin: 0;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-  }
-  .settings-card-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  h3 {
-    flex: 1;
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .settings-card-description {
-    margin: -4px 0 16px;
-  }
-  @media (max-width: 600px) {
-    .settings-card {
-      padding: 16px;
-    }
-  }
-</style>

@@ -182,13 +182,36 @@
     }
   });
   onMount(() => void load());
+
+  const PAGE_CLASSES = 'flex min-w-0 flex-col gap-5';
+  const PAGE_TITLE_CLASSES =
+    'm-0 text-[length:1.35rem] font-semibold tracking-[-0.02em] max-[800px]:text-[length:1.2rem]';
+  const PAGE_INTRO_CLASSES = 'mb-0 ml-0 mr-0 mt-2';
+  const STACK_CLASSES = 'flex min-w-0 flex-col gap-5';
+  const CONNECTION_HEADING_CLASSES = 'flex flex-wrap items-center justify-between gap-3';
+  const CONNECT_STRIP_CLASSES =
+    'flex items-center gap-4 rounded-[10px] border border-solid border-[var(--border-subtle)] bg-[var(--surface)] px-5 py-4.5 max-[600px]:flex-wrap max-[600px]:gap-3 max-[600px]:p-4';
+  const CONNECT_ICON_CLASSES = 'flex items-center text-[var(--text-muted)] max-[600px]:hidden';
+  const CONNECT_COPY_CLASSES = 'min-w-0 flex-1';
+  const CONNECT_TITLE_CLASSES = 'text-[length:0.9rem] font-semibold';
+  const CONNECT_TEXT_CLASSES = 'mb-0 mt-1';
+  const BUTTON_CLASSES = 'inline-flex min-h-11 items-center justify-center gap-2';
+  const CONNECT_BUTTON_CLASSES = `${BUTTON_CLASSES} max-[600px]:w-full`;
+  const COLUMNS_CLASSES =
+    'grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-start gap-5 max-[1100px]:grid-cols-1';
+  const UTILITIES_CLASSES =
+    'flex flex-wrap gap-x-5 gap-y-2 border-0 border-t-1 border-solid border-[var(--border-subtle)] pt-3';
+  const UTILITY_BUTTON_CLASSES = `${BUTTON_CLASSES} border-0 bg-transparent px-0 py-2 text-left text-[var(--text-muted)]`;
+  const MODAL_HEADING_CLASSES = 'm-0';
+  const MODAL_TITLE_CLASSES = 'm-0';
+  const WRAP_CLASSES = '[overflow-wrap:anywhere]';
 </script>
 
-<div class="settings-page connection-page">
-  <div class="connection-heading">
+<div class={`settings-page connection-page ${PAGE_CLASSES}`}>
+  <div class={`connection-heading ${CONNECTION_HEADING_CLASSES}`}>
     <div class="settings-page-heading">
-      <h2>{t('connections.devicesConnections')}</h2>
-      <p>{t('connections.connectionIntro')}</p>
+      <h2 class={PAGE_TITLE_CLASSES}>{t('connections.devicesConnections')}</h2>
+      <p class={PAGE_INTRO_CLASSES}>{t('connections.connectionIntro')}</p>
     </div>
     <StatusBadge
       label={t(status?.listener_started ? 'connections.networkReady' : 'connections.networkOff')}
@@ -196,25 +219,28 @@
     />
   </div>
   {#if error}<p role="alert">{t.message(error)}</p>{/if}
-  <div class="connect-strip">
-    <span class="connect-icon"><Icon name="devices" size={25} /></span>
-    <div>
-      <strong>{t('connections.connectDevice')}</strong>
-      <p>{t('connections.scanApproveShort')}</p>
+  <div class={`connect-strip ${CONNECT_STRIP_CLASSES}`}>
+    <span class={`connect-icon ${CONNECT_ICON_CLASSES}`}><Icon name="devices" size={25} /></span>
+    <div class={CONNECT_COPY_CLASSES}>
+      <strong class={CONNECT_TITLE_CLASSES}>{t('connections.connectDevice')}</strong>
+      <p class={CONNECT_TEXT_CLASSES}>{t('connections.scanApproveShort')}</p>
     </div>
-    <button class="primary" disabled={working} onclick={() => attempt(start)}
+    <button
+      class={`primary border-[#555963] bg-[#363940] text-[var(--text)] hover:bg-[#444850] ${CONNECT_BUTTON_CLASSES}`}
+      disabled={working}
+      onclick={() => attempt(start)}
       ><Icon name="plus" size={17} />{working
         ? t('pairing.connecting')
         : t('connections.connectDevice')}</button
     >
   </div>
-  <div class="connection-columns">
+  <div class={`connection-columns ${COLUMNS_CLASSES}`}>
     <DeviceSettings
       {attempt}
       tutorial={guidePart === 'device'}
       guideToken={guidePart === 'token'}
     />
-    <div class="settings-stack">
+    <div class={`settings-stack ${STACK_CLASSES}`}>
       <NetworkSettings {attempt} />
       <SettingsCard title={t('connections.connection')} icon="layers">
         {#snippet actions()}<span aria-label={t('connections.realtimeConnection')}
@@ -235,11 +261,12 @@
       </SettingsCard>
     </div>
   </div>
-  <div class="connection-utilities">
-    <button onclick={() => (diagnosticsOpen = true)}
+  <div class={`connection-utilities ${UTILITIES_CLASSES}`}>
+    <button class={UTILITY_BUTTON_CLASSES} onclick={() => (diagnosticsOpen = true)}
       ><Icon name="bug" size={17} />{t('connections.connectionDiagnostics')}</button
     >
     {#if typeof Notification !== 'undefined'}<button
+        class={UTILITY_BUTTON_CLASSES}
         onclick={() =>
           attempt(async () => {
             await Notification.requestPermission();
@@ -251,8 +278,8 @@
       width="640px"
       close={() => (diagnosticsOpen = false)}
     >
-      <div class="heading">
-        <h2>{t('connections.connectionDiagnostics')}</h2>
+      <div class={`heading ${MODAL_HEADING_CLASSES}`}>
+        <h2 class={MODAL_TITLE_CLASSES}>{t('connections.connectionDiagnostics')}</h2>
         <button onclick={() => (diagnosticsOpen = false)}>{t(common.close)}</button>
       </div>
       <p data-guide="connection-diagnostics">{t('connections.connectDisclosure')}</p>
@@ -260,103 +287,15 @@
       <p>{t('connections.originRecovery')}</p>
       {#if status}<dl>
           <dt>{t('connections.computerAddress')}</dt>
-          <dd>{status.network.settings.address}</dd>
+          <dd class={WRAP_CLASSES}>{status.network.settings.address}</dd>
           <dt>{t('connections.phonePort')}</dt>
           <dd>{status.network.settings.port}</dd>
         </dl>
         <ul>
-          {#each status.addresses as address}<li>{address.interface}: {address.address}</li>{/each}
+          {#each status.addresses as address}<li class={WRAP_CLASSES}>
+              {address.interface}: {address.address}
+            </li>{/each}
         </ul>
       {/if}
     </Modal>{/if}
 </div>
-
-<style>
-  .connection-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .connect-strip {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-  }
-  .connect-icon {
-    display: flex;
-    align-items: center;
-    color: var(--text-muted);
-  }
-  .connect-strip > div {
-    flex: 1;
-    min-width: 0;
-  }
-  .connect-strip strong {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .connect-strip p {
-    margin: 4px 0 0;
-  }
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-  }
-  .connection-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-  .connection-utilities {
-    display: flex;
-    gap: 8px 20px;
-    flex-wrap: wrap;
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 12px;
-  }
-  .connection-utilities button {
-    color: var(--text-muted);
-    padding: 8px 0;
-    background: transparent;
-    border: 0;
-    text-align: left;
-  }
-  .heading {
-    margin: 0;
-  }
-  .heading h2 {
-    margin: 0;
-  }
-  dd,
-  li {
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 1100px) {
-    .connection-columns {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 600px) {
-    .connect-strip {
-      flex-wrap: wrap;
-      padding: 16px;
-      gap: 12px;
-    }
-    .connect-strip > button {
-      width: 100%;
-    }
-    .connect-icon {
-      display: none;
-    }
-  }
-</style>

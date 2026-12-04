@@ -55,15 +55,21 @@
   }
 </script>
 
-<div id="settings-appearance" class="settings-page">
+<div id="settings-appearance" class="settings-page flex min-w-0 flex-col gap-5">
   <div class="settings-page-heading">
-    <h2>{t('editor.appearance')}</h2>
-    <p>{t('settings.appearanceDescription')}</p>
+    <h2
+      class="m-0 text-[length:1.35rem] font-semibold tracking-[-0.02em] max-[800px]:text-[length:1.2rem]"
+    >
+      {t('editor.appearance')}
+    </h2>
+    <p class="mb-0 mt-2">{t('settings.appearanceDescription')}</p>
   </div>
-  <div class="appearance-layout">
-    <div class="settings-stack">
+  <div class="appearance-layout grid grid-cols-2 gap-5 max-[1000px]:grid-cols-1">
+    <div class="settings-stack flex min-w-0 flex-col gap-5">
       <SettingsCard id="guide-layout" title={t('settings.layout')} icon="grid">
-        <div class="settings-fields two-columns">
+        <div
+          class="settings-fields two-columns grid min-w-0 grid-cols-2 gap-x-4 max-[480px]:grid-cols-1 max-[480px]:has-[.number-field]:grid-cols-2 max-[480px]:has-[.number-field]:gap-x-2.5"
+        >
           <NumberField
             controls
             label={t('settings.columns')}
@@ -83,7 +89,9 @@
         </div>
       </SettingsCard>
       <SettingsCard id="guide-button-style" title={t('settings.buttonStyle')} icon="settings">
-        <div class="settings-fields two-columns">
+        <div
+          class="settings-fields two-columns grid min-w-0 grid-cols-2 gap-x-4 max-[480px]:grid-cols-1 max-[480px]:has-[.number-field]:grid-cols-2 max-[480px]:has-[.number-field]:gap-x-2.5"
+        >
           {#each properties as [key, label, fallback]}<NumberField
               controls
               unit="px"
@@ -106,10 +114,10 @@
         />
       </SettingsCard>
     </div>
-    <div class="settings-stack">
+    <div class="settings-stack flex min-w-0 flex-col gap-5">
       <SettingsCard id="guide-appearance-preview" title={t('settings.preview')} icon="monitor">
         <div
-          class="appearance-preview"
+          class="appearance-preview grid grid-cols-4 gap-x-2.5 gap-y-3.5 border border-solid border-[var(--border-subtle)] rounded-lg bg-[var(--canvas)] bg-cover p-3.5"
           aria-hidden="true"
           style:background-image={editor.draft.layout.backgrounds[0] &&
           assetUrls[editor.draft.layout.backgrounds[0]]
@@ -117,14 +125,15 @@
             : undefined}
         >
           {#each (editor.draft.layout.folders[0]?.buttons ?? []).slice(0, 8) as button}
-            <div class="preview-cell">
+            <div class="preview-cell min-w-0 text-center">
               <div
-                class="preview-tile"
+                class="preview-tile flex aspect-square min-h-11 items-center justify-center"
                 style:background={button.color}
                 style:color={tileColors(button.color).foreground}
                 style:border-radius={`${Math.min(28, appearanceNumber(appearance.radius, 8, 0, 100))}px`}
               >
                 {#if button.icon.startsWith('asset:') && assetUrls[button.icon.slice(6)]}<img
+                    class="h-[55%] w-[55%] object-contain"
                     src={assetUrls[button.icon.slice(6)]}
                     alt=""
                   />{:else}<Icon
@@ -132,7 +141,10 @@
                     size={Math.min(42, appearanceNumber(appearance.icon_size, 42, 0, 200))}
                   />{/if}
               </div>
-              {#if appearance.show_labels !== false}<span>{button.label}</span>{/if}
+              {#if appearance.show_labels !== false}<span
+                  class="mt-1.5 block [overflow-wrap:anywhere] text-[length:0.65rem] leading-[1.4] text-[var(--text-muted)]"
+                  >{button.label}</span
+                >{/if}
             </div>
           {/each}
         </div>
@@ -152,7 +164,9 @@
     </div>
   </div>
   <SettingsCard id="guide-theme-files" title={t('editor.files')} icon="image">
-    <div class="settings-fields two-columns">
+    <div
+      class="settings-fields two-columns grid min-w-0 grid-cols-2 gap-x-4 max-[480px]:grid-cols-1 max-[480px]:has-[.number-field]:grid-cols-2 max-[480px]:has-[.number-field]:gap-x-2.5"
+    >
       {#each ['backgrounds', 'themes'] as assetType}{@const key = assetType as
           'backgrounds' | 'themes'}
         <div>
@@ -161,8 +175,13 @@
             accept={key === 'themes' ? '.css' : 'image/*'}
             onchange={(event) => void attempt(() => uploadBackground(event, key === 'themes'))}
           />
-          {#each editor.draft.layout[key] as asset}<div class="settings-file-item">
-              <span title={asset}>{asset}</span><button
+          {#each editor.draft.layout[key] as asset}<div
+              class="settings-file-item my-2 flex min-w-0 items-center gap-2"
+            >
+              <span
+                class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-[length:0.75rem] text-[var(--text-muted)]"
+                title={asset}>{asset}</span
+              ><button
                 onclick={() => {
                   editor.removeAsset(key, asset);
                   void assets();
@@ -173,50 +192,3 @@
     </div>
   </SettingsCard>
 </div>
-
-<style>
-  .appearance-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 20px;
-  }
-  .appearance-preview {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px 10px;
-    background: var(--canvas);
-    background-size: cover;
-    padding: 14px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-  }
-  .preview-cell {
-    min-width: 0;
-    text-align: center;
-  }
-  .preview-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    min-height: 44px;
-  }
-  .preview-tile img {
-    width: 55%;
-    height: 55%;
-    object-fit: contain;
-  }
-  .preview-cell > span {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.65rem;
-    line-height: 1.4;
-    color: var(--text-muted);
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 1000px) {
-    .appearance-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

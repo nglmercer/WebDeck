@@ -50,22 +50,9 @@
             : selected.filter((value) => value !== capability);
         }}
       />{/each}
-  </fieldset>{:else}<div class="capability-tags">
-    {#each selected as capability}<span>{t.message(capabilityNames[capability] ?? capability)}</span
+  </fieldset>{:else}<div class="capability-tags flex flex-wrap gap-1.5">
+    {#each selected as capability}<span
+        class="rounded-[20px] border border-solid border-[var(--border-subtle)] bg-[var(--surface-hover)] px-2 py-1 text-[length:0.75rem]"
+        >{t.message(capabilityNames[capability] ?? capability)}</span
       >{/each}
   </div>{/if}
-
-<style>
-  .capability-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .capability-tags span {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-    background: var(--surface-hover);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
-  }
-</style>

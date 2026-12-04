@@ -86,12 +86,20 @@
   onMount(() => {
     void load();
   });
+
+  const HEADING_TITLE_CLASSES = 'm-0 text-[length:0.95rem] font-semibold';
+  const REFRESH_BUTTON_CLASSES = 'flex items-center justify-center border-0 bg-transparent p-2.5';
+  const QR_IMAGE_CLASSES = '[margin-left:auto] [margin-right:auto] my-4 block h-auto max-w-full';
+  const QR_LINK_CLASSES = '[overflow-wrap:anywhere] text-[length:0.8rem]';
 </script>
 
-<section class="network-card">
-  <header class="network-heading">
-    <h3>{t('connections.phoneAccess')}</h3>
+<section
+  class="network-card m-0 min-w-0 max-w-none border border-solid border-[var(--border-subtle)] p-5 max-[600px]:p-4"
+>
+  <header class="network-heading flex items-center justify-between gap-3">
+    <h3 class={HEADING_TITLE_CLASSES}>{t('connections.phoneAccess')}</h3>
     <button
+      class={REFRESH_BUTTON_CLASSES}
       aria-label={t('connections.refreshConnection')}
       disabled={loading || working}
       onclick={load}><Icon name="refresh" size={18} /></button
@@ -101,13 +109,15 @@
   {:else if error}<p role="alert">{t.message(error)}</p>
     <button onclick={load}>{t(common.retry)}</button>
   {:else}
-    <fieldset disabled={working}>
+    <fieldset class="m-0 border-0 p-0" disabled={working}>
       <SwitchField
         label={t('connections.enablePhoneAccess')}
         checked={settings.enabled}
         onchange={(value) => (settings.enabled = value)}
       />
-      <div class="network-fields">
+      <div
+        class="network-fields mb-3.5 grid grid-cols-[minmax(0,1.5fr)_minmax(136px,1fr)] items-end gap-3 max-[600px]:grid-cols-1 max-[600px]:gap-0"
+      >
         <label
           >{t('connections.computerAddress')}<input
             bind:value={settings.address}
@@ -124,8 +134,11 @@
           onchange={(value) => (settings.port = value)}
         />
       </div>
-      <div class="network-actions">
-        <button class="primary" disabled={!validPort} onclick={() => attempt(apply)}
+      <div class="network-actions flex flex-wrap items-center gap-2 max-[600px]:mt-4">
+        <button
+          class="primary border-[#555963] bg-[#363940] text-[var(--text)] hover:bg-[#444850]"
+          disabled={!validPort}
+          onclick={() => attempt(apply)}
           >{working ? t(common.applying) : t('connections.applyPhoneAccess')}</button
         >
         <button
@@ -136,8 +149,10 @@
         >
       </div>
     </fieldset>
-    <p class="apply-help">{t('connections.networkApplyNote')}</p>
-    <div class="network-footer">
+    <p class="apply-help mb-4 mt-3 text-[length:0.75rem]">{t('connections.networkApplyNote')}</p>
+    <div
+      class="network-footer flex flex-wrap items-center justify-between gap-2 border-0 border-t-1 border-solid border-[var(--border-subtle)] pt-3.5"
+    >
       <span role="status"
         ><StatusBadge
           label={t(
@@ -147,6 +162,7 @@
         /></span
       >
       {#if status?.settings.enabled}<button
+          class="flex items-center gap-2"
           onclick={() =>
             attempt(async () => {
               qrOpen = true;
@@ -161,17 +177,23 @@
       width="440px"
       close={closeQr}
     >
-      <div class="heading">
-        <h2>{t('connections.showQr')}</h2>
+      <div class="heading m-0">
+        <h2 class="m-0">{t('connections.showQr')}</h2>
         <button onclick={closeQr}>{t(common.close)}</button>
       </div>
-      <div class="network-qr">
-        {#if qr}<img src={qr} alt={t('connections.phoneQrAlt')} width="240" height="240" />{:else}<p
-            role="status"
-          >
+      <div class="network-qr text-center">
+        {#if qr}<img
+            class={QR_IMAGE_CLASSES}
+            src={qr}
+            alt={t('connections.phoneQrAlt')}
+            width="240"
+            height="240"
+          />{:else}<p role="status">
             {t('integrations.loadingConnectionStatus')}
           </p>{/if}
-        <a href={status.url} target="_blank" rel="noreferrer">{status.url}</a>
+        <a class={QR_LINK_CLASSES} href={status.url} target="_blank" rel="noreferrer"
+          >{status.url}</a
+        >
       </div>
       <ol>
         <li>{t('connections.phonePairStep')}</li>
@@ -181,97 +203,3 @@
       <button onclick={load}>{t('connections.refreshConnection')}</button>
     </Modal>{/if}
 </section>
-
-<style>
-  .network-card {
-    margin: 0;
-    padding: 20px;
-    min-width: 0;
-  }
-  .network-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .network-heading h3 {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .network-heading > button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    background: transparent;
-    border: 0;
-  }
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
-  .network-fields {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(136px, 1fr);
-    gap: 12px;
-    align-items: end;
-    margin-bottom: 14px;
-  }
-  .network-fields label {
-    margin-bottom: 0;
-  }
-  .network-actions,
-  .network-footer {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .network-footer {
-    justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-subtle);
-  }
-  .network-footer button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .apply-help {
-    font-size: 0.75rem;
-    margin: 12px 0 16px;
-  }
-  .heading {
-    margin: 0;
-  }
-  .heading h2 {
-    margin: 0;
-  }
-  .network-qr {
-    text-align: center;
-  }
-  .network-qr img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 16px auto;
-  }
-  a {
-    overflow-wrap: anywhere;
-    font-size: 0.8rem;
-  }
-  @media (max-width: 600px) {
-    .network-card {
-      padding: 16px;
-    }
-    .network-fields {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
-    .network-actions {
-      margin-top: 16px;
-    }
-  }
-</style>

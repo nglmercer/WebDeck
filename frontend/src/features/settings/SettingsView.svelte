@@ -82,27 +82,56 @@
     ['backups', 'backups.backups', 'folder'],
     ['runtime', 'runtime.runtime', 'grid'],
   ] as const;
+
+  const SHELL_CLASSES =
+    '[margin-left:auto] [margin-right:auto] mb-10 mt-3 min-w-0 max-w-[1280px] max-[800px]:mb-6 max-[800px]:mt-0';
+  const HEADER_CLASSES =
+    'sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2.5 border-0 border-b-1 border-solid border-[var(--border-subtle)] bg-[var(--canvas)] pb-5 pt-2 max-[800px]:gap-x-3 max-[800px]:gap-y-2 max-[800px]:pb-3';
+  const HEADING_CLASSES =
+    'flex min-w-0 items-center gap-6 max-[800px]:flex-wrap max-[800px]:gap-x-4 max-[800px]:gap-y-1 max-[480px]:block';
+  const TITLE_CLASSES =
+    'm-0 text-[length:1.3rem] font-semibold tracking-[-0.025em] max-[800px]:text-[length:1.1rem]';
+  const BACK_CLASSES =
+    'flex items-center gap-2 border-0 bg-transparent px-0 py-2 text-[length:0.82rem] text-[var(--text-muted)] hover:bg-transparent hover:text-[var(--text)] max-[800px]:text-[length:0.75rem]';
+  const ACTIONS_CLASSES = 'flex justify-end';
+  const STATUS_CLASSES = 'col-span-full m-0 text-right text-[length:0.75rem]';
+  const LAYOUT_CLASSES =
+    'grid grid-cols-[210px_minmax(0,1fr)] gap-8 pt-7 max-[800px]:grid-cols-1 max-[800px]:gap-5 max-[800px]:pt-4';
+  const NAV_CLASSES = 'min-w-0 max-[800px]:flex max-[800px]:flex-col max-[800px]:gap-2';
+  const TABS_CLASSES =
+    'flex flex-col gap-1.5 max-[800px]:flex-row max-[800px]:gap-1 max-[800px]:overflow-x-auto max-[800px]:pb-1.5';
+  const TAB_CLASSES =
+    'flex min-h-12 shrink-0 items-center gap-3 border border-solid border-transparent bg-transparent px-3 py-3 text-left text-[length:0.82rem] text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)] aria-selected:border-[var(--border-subtle)] aria-selected:bg-[var(--surface-raised)] aria-selected:text-[var(--text)] max-[800px]:min-h-11 max-[800px]:whitespace-nowrap max-[800px]:px-3 max-[800px]:py-2.5';
+  const ICON_WRAP_CLASSES = 'inline-flex shrink-0 max-[800px]:hidden';
+  const HELP_CLASSES =
+    'mt-7 flex items-center gap-2.5 border-0 bg-transparent p-3 text-left text-[length:0.82rem] text-[var(--text-muted)] max-[800px]:m-0 max-[800px]:self-start max-[800px]:px-0 max-[800px]:py-1.5';
+  const SECTIONS_CLASSES = 'min-w-0 [&>div]:min-w-0';
 </script>
 
-<div class="settings-shell" bind:this={shell} use:observeValidity>
-  <header class="settings-header">
-    <div class="settings-heading">
-      <button class="settings-back" onclick={back}
+<div class={`settings-shell ${SHELL_CLASSES}`} bind:this={shell} use:observeValidity>
+  <header class={`settings-header ${HEADER_CLASSES}`}>
+    <div class={`settings-heading ${HEADING_CLASSES}`}>
+      <button class={`settings-back ${BACK_CLASSES}`} onclick={back}
         ><Icon name="back" size={18} />{t('settings.backToDeck')}</button
       >
-      <h1>{t(common.settings)}</h1>
+      <h1 class={TITLE_CLASSES}>{t(common.settings)}</h1>
     </div>
-    <div class="settings-header-actions">
+    <div class={ACTIONS_CLASSES}>
       <GuideButton guide={helpTopics[activeTab] ?? 'overview'} label={t(common.settings)} />
       <button
-        class="primary"
+        class="primary border-[#555963] bg-[#363940] text-[var(--text)] hover:bg-[#444850]"
         data-guide="settings-save"
         aria-describedby="settings-save-status"
         disabled={!editor.dirty || editor.saving || invalid}
         onclick={() => attempt(validatedPersist)}>{t(common.save)}</button
       >
     </div>
-    <p id="settings-save-status" class:unsaved={editor.dirty} aria-live="polite">
+    <p
+      id="settings-save-status"
+      class={STATUS_CLASSES}
+      class:text-[var(--text)]={editor.dirty}
+      aria-live="polite"
+    >
       {editor.saving
         ? t('editor.saving')
         : editor.conflict
@@ -114,9 +143,13 @@
               : t('editor.allChangesSaved')}
     </p>
   </header>
-  <div class="settings-layout">
-    <nav class="settings-navigation">
-      <div class="settings-tabs" role="tablist" aria-label={t('settings.settingsSections')}>
+  <div class={`settings-layout ${LAYOUT_CLASSES}`}>
+    <nav class={`settings-navigation ${NAV_CLASSES}`}>
+      <div
+        class={`settings-tabs ${TABS_CLASSES}`}
+        role="tablist"
+        aria-label={t('settings.settingsSections')}
+      >
         {#each sections as [id, label, icon]}<button
             role="tab"
             id={`tab-${id}`}
@@ -141,14 +174,18 @@
                 activeTab = sections[next]![0];
                 document.getElementById(`tab-${activeTab}`)?.focus();
               }
-            }}><Icon name={icon} size={19} /><span>{t(label)}</span></button
+            }}
+            class={TAB_CLASSES}
+            ><span class={ICON_WRAP_CLASSES}><Icon name={icon} size={19} /></span><span
+              >{t(label)}</span
+            ></button
           >{/each}
       </div>
-      <button class="settings-help" onclick={learn}
+      <button class={`settings-help ${HELP_CLASSES}`} onclick={learn}
         ><Icon name="grid" size={17} />{t('settings.settingsHelp')}</button
       >
     </nav>
-    <div class="settings-sections">
+    <div class={`settings-sections ${SECTIONS_CLASSES}`}>
       <div
         role="tabpanel"
         id="panel-appearance"

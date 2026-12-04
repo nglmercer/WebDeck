@@ -57,8 +57,19 @@
   });
 </script>
 
-<div id="settings-runtime" class="settings-page" aria-labelledby="runtime-title">
-  <div class="settings-page-heading"><h2 id="runtime-title">{t('runtime.runtime')}</h2></div>
+<div
+  id="settings-runtime"
+  class="settings-page flex min-w-0 flex-col gap-5"
+  aria-labelledby="runtime-title"
+>
+  <div class="settings-page-heading">
+    <h2
+      class="m-0 text-[length:1.35rem] font-semibold tracking-[-0.02em] max-[800px]:text-[length:1.2rem]"
+      id="runtime-title"
+    >
+      {t('runtime.runtime')}
+    </h2>
+  </div>
   <SettingsCard id="guide-runtime-status" title={t('runtime.runtimeStatus')} icon="grid">
     {#if status}
       <p>
@@ -69,10 +80,12 @@
       </p>
       <p>{t('runtime.runtimeCommands', { count: status.commands.length })}</p>
       {#if status.plugins.length}
-        <ul class="plugin-list">
-          {#each status.plugins as plugin}<li>
-              <span
-                ><strong>{plugin.id}</strong><small
+        <ul class="plugin-list my-4 list-none p-0">
+          {#each status.plugins as plugin}<li
+              class="flex flex-wrap items-center gap-3 [overflow-wrap:anywhere] border-0 border-t-1 border-solid border-[var(--border-subtle)] py-4"
+            >
+              <span class="min-w-[180px] flex-1"
+                ><strong>{plugin.id}</strong><small class="mt-1 block text-[var(--text-muted)]"
                   >{plugin.version} · {plugin.backend === 'trusted_process'
                     ? t('runtime.trustedNativePlugin')
                     : t('runtime.sandboxPlugin')}</small

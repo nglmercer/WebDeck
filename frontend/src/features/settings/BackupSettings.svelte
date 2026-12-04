@@ -64,15 +64,28 @@
   }
 </script>
 
-<div id="settings-backups" class="settings-page" aria-labelledby="backups-title">
-  <div class="settings-page-heading"><h2 id="backups-title">{t('backups.backups')}</h2></div>
+<div
+  id="settings-backups"
+  class="settings-page flex min-w-0 flex-col gap-5"
+  aria-labelledby="backups-title"
+>
+  <div class="settings-page-heading">
+    <h2
+      class="m-0 text-[length:1.35rem] font-semibold tracking-[-0.02em] max-[800px]:text-[length:1.2rem]"
+      id="backups-title"
+    >
+      {t('backups.backups')}
+    </h2>
+  </div>
   <SettingsCard title={t('settings.backupRestore')} icon="folder">
     <p>{t('backups.restoreHelp')}</p>
     <div data-guide="backup-import">
       <FileField label={t('backups.restoreAV2Backup')} accept=".json" onchange={inspect} />
     </div>
     {#if error}<p role="alert">{t.message(error)}</p>{/if}
-    {#if shownPreview}<div class="backup-preview">
+    {#if shownPreview}<div
+        class="backup-preview rounded-[var(--radius-control)] border border-solid border-[var(--border)] p-[var(--space-4)]"
+      >
         <p>
           {t('backups.backupCounts', {
             folders: shownPreview.layout.folders.length,
@@ -105,11 +118,3 @@
     </div>
   </SettingsCard>
 </div>
-
-<style>
-  .backup-preview {
-    padding: var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-  }
-</style>

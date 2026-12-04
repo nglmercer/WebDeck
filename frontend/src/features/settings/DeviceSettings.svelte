@@ -183,12 +183,20 @@
   onMount(() => {
     void getDevices();
   });
+
+  const DEVICE_PANEL_CLASSES =
+    'm-0 min-w-0 max-w-none border border-solid border-[var(--border-subtle)] p-5 max-[600px]:p-4';
+  const DEVICE_TITLE_CLASSES = 'm-0 text-[length:0.95rem] font-semibold';
+  const DEVICE_COUNT_CLASSES = 'text-[length:0.75rem] text-[var(--text-muted)]';
+  const DEVICE_NAME_CLASSES = 'flex-1 [overflow-wrap:anywhere] text-[length:0.85rem]';
 </script>
 
-<section id="settings-devices">
-  <div class="devices-heading">
-    <h3>{t('devices.pairedDevices')}</h3>
-    <span>{shownDevices.filter((device) => !device.revoked).length}</span>
+<section id="settings-devices" class={DEVICE_PANEL_CLASSES}>
+  <div class="devices-heading mb-4 flex items-center justify-between gap-3">
+    <h3 class={DEVICE_TITLE_CLASSES}>{t('devices.pairedDevices')}</h3>
+    <span class={DEVICE_COUNT_CLASSES}
+      >{shownDevices.filter((device) => !device.revoked).length}</span
+    >
   </div>
   {#if !tutorial && loading && !devices.length}<p role="status">
       {t('devices.loadingDevices')}
@@ -235,10 +243,13 @@
       </fieldset>
     </Modal>
   {/if}
-  {#each shownDevices as device}<article class="device-card">
+  {#each shownDevices as device}<article
+      class="device-card m-0 rounded-none border-0 border-t-1 border-solid border-[var(--border-subtle)] px-0 py-3.5"
+    >
       <div class="device-identity">
-        <div class="device-title">
-          <Icon name="devices" size={20} /><strong>{device.name}</strong>
+        <div class="device-title flex flex-wrap items-center gap-2.5">
+          <Icon name="devices" size={20} /><strong class={DEVICE_NAME_CLASSES}>{device.name}</strong
+          >
           <span id={`device-state-${device.id}`}
             ><StatusBadge
               label={device.revoked
@@ -256,8 +267,8 @@
             /></span
           >
         </div>
-        <p class="device-profile">{t(profileName(device))}</p>
-        <p class="device-expiry">
+        <p class="device-profile mb-1 mt-2.5">{t(profileName(device))}</p>
+        <p class="device-expiry m-0 text-[length:0.75rem]">
           {t('devices.deviceExpiry', {
             expiry:
               device.expires_at === 9007199254740991
@@ -269,7 +280,7 @@
           })}
         </p>
       </div>
-      <div class="device-actions">
+      <div class="device-actions mt-3 flex flex-wrap gap-2">
         <button disabled={device.revoked} onclick={() => edit(device)}
           >{t('devices.manageDevice')}</button
         >
@@ -280,8 +291,9 @@
         >
       </div>
     </article>{/each}
-  <button class="manual-token" onclick={() => (tokenDialog = true)}
-    >{t('pairing.usePairingToken')}</button
+  <button
+    class="manual-token mt-4 bg-transparent text-[var(--text-muted)]"
+    onclick={() => (tokenDialog = true)}>{t('pairing.usePairingToken')}</button
   >
   {#if tokenDialog}<Modal
       label={t('pairing.usePairingToken')}
@@ -312,76 +324,12 @@
         onclick={() => attempt(addDevice)}>{t('pairing.approveDevice')}</button
       >
       {#if grant}<p>{t('devices.copyTokenHelp')}</p>
-        <code class="token">{grant.token}</code><button onclick={() => attempt(copyToken)}
-          >{t('devices.copyToken')}</button
-        ><button onclick={() => (grant = null)}>{t('devices.hideToken')}</button>{/if}
+        <code
+          class="token block [overflow-wrap:anywhere] bg-[var(--canvas)] p-3 text-[length:0.85rem]"
+          >{grant.token}</code
+        ><button onclick={() => attempt(copyToken)}>{t('devices.copyToken')}</button><button
+          onclick={() => (grant = null)}>{t('devices.hideToken')}</button
+        >{/if}
       {#if copied}<p role="status">{t('devices.tokenCopied')}</p>{/if}
     </Modal>{/if}
 </section>
-
-<style>
-  #settings-devices {
-    min-width: 0;
-    margin: 0;
-    padding: 20px;
-  }
-  .devices-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .devices-heading h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0;
-  }
-  .devices-heading > span {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-  }
-  #settings-devices .device-card {
-    padding: 14px 0;
-    border: 0;
-    border-top: 1px solid var(--border-subtle);
-    border-radius: 0;
-    margin: 0;
-  }
-  .device-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .device-title strong {
-    flex: 1;
-    font-size: 0.85rem;
-    overflow-wrap: anywhere;
-  }
-  .device-profile {
-    margin: 10px 0 4px;
-  }
-  .device-expiry {
-    font-size: 0.75rem;
-    margin: 0;
-  }
-  .manual-token {
-    margin-top: 16px;
-    background: transparent;
-    color: var(--text-muted);
-  }
-  @media (max-width: 600px) {
-    #settings-devices {
-      padding: 16px;
-    }
-  }
-
-  .token {
-    display: block;
-    overflow-wrap: anywhere;
-    background: var(--canvas);
-    padding: 12px;
-    font-size: 0.85rem;
-  }
-</style>

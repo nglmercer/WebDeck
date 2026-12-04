@@ -14,13 +14,29 @@
     hideLabel?: boolean;
   } = $props();
   const name = `choice-${id()}`;
+
+  const FIELDSET_CLASSES = 'min-w-0 border-0 p-0 my-4 mx-0';
+  const LEGEND_CLASSES = 'mb-2 text-[length:0.8rem] text-[var(--text-muted)]';
+  const CHOICES_CLASSES = 'flex flex-wrap gap-2';
+  const LABEL_CLASSES =
+    'cursor-pointer flex flex-row items-center [flex:1_1_110px] gap-2 m-0 min-h-11 rounded-[7px] border border-solid px-3 py-2.5 hover:border-[var(--border)] focus-within:[outline:2px_solid_var(--accent)] focus-within:[outline-offset:2px]';
+  const UNCHOSEN_CLASSES =
+    'border-[var(--border-subtle)] bg-[var(--canvas)] text-[var(--text-muted)]';
+  const CHOSEN_CLASSES = 'border-[var(--text-muted)] bg-[var(--surface-raised)] text-[var(--text)]';
+  const RADIO_CLASSES =
+    'appearance-none [flex:0_0_14px] h-[14px] w-[14px] min-h-0 rounded-full border border-solid border-[var(--text-muted)] bg-transparent p-0 m-0 checked:bg-[var(--text)] checked:border-4 checked:border-[var(--surface-raised)] checked:[outline:1px_solid_var(--text-muted)]';
+  const TITLE_CLASSES = 'text-[length:0.8rem] font-medium';
+  const DESCRIPTION_CLASSES = 'block mt-1 text-[length:0.75rem] leading-normal';
 </script>
 
-<fieldset class="choice-field">
-  <legend class:sr-only={hideLabel}>{label}</legend>
-  <div class="choices">
-    {#each options as option}<label class:chosen={value === option.value}>
+<fieldset class={`choice-field ${FIELDSET_CLASSES}`}>
+  <legend class={LEGEND_CLASSES} class:sr-only={hideLabel}>{label}</legend>
+  <div class={CHOICES_CLASSES}>
+    {#each options as option}<label
+        class={`${LABEL_CLASSES} ${value === option.value ? CHOSEN_CLASSES : UNCHOSEN_CLASSES}`}
+      >
         <input
+          class={RADIO_CLASSES}
           type="radio"
           {name}
           value={option.value}
@@ -28,82 +44,10 @@
           onchange={() => onchange(option.value)}
         />
         <span
-          ><strong>{option.label}</strong>{#if option.description}<small>{option.description}</small
+          ><strong class={TITLE_CLASSES}>{option.label}</strong>{#if option.description}<small
+              class={DESCRIPTION_CLASSES}>{option.description}</small
             >{/if}</span
         >
       </label>{/each}
   </div>
 </fieldset>
-
-<style>
-  .choice-field {
-    border: 0;
-    padding: 0;
-    margin: 16px 0;
-    min-width: 0;
-  }
-  legend {
-    margin-bottom: 8px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  .choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  label {
-    cursor: pointer;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex: 1 1 110px;
-    gap: 8px;
-    margin: 0;
-    min-height: 44px;
-    padding: 10px 12px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 7px;
-    background: var(--canvas);
-    color: var(--text-muted);
-  }
-  label:focus-within {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  label:hover {
-    border-color: var(--border);
-  }
-  label.chosen {
-    border-color: var(--text-muted);
-    background: var(--surface-raised);
-    color: var(--text);
-  }
-  input {
-    appearance: none;
-    flex: 0 0 14px;
-    width: 14px;
-    height: 14px;
-    min-height: 0;
-    padding: 0;
-    margin: 0;
-    border-radius: 50%;
-    border: 1px solid var(--text-muted);
-    background: transparent;
-  }
-  input:checked {
-    background: var(--text);
-    border: 4px solid var(--surface-raised);
-    outline: 1px solid var(--text-muted);
-  }
-  strong {
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
-  small {
-    display: block;
-    font-size: 0.75rem;
-    margin-top: 4px;
-    line-height: 1.5;
-  }
-</style>
