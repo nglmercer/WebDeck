@@ -20,17 +20,3 @@
     {#each options as option}<option value={option.value}>{option.label}</option>{/each}
   </select>
 </label>
-
-<style>
-  .filter-select {
-    min-width: 0;
-    margin: 0;
-  }
-  select {
-    min-width: 0;
-    min-height: 44px;
-    border-radius: var(--radius-control);
-    font-size: 0.8rem;
-    color: var(--text);
-  }
-</style>

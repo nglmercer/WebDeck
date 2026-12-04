@@ -38,11 +38,3 @@
 >
   {@render children()}
 </dialog>
-
-<style>
-  .deck-menu :global(p) {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-</style>
