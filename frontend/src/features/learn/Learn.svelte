@@ -154,112 +154,114 @@
 
 {#if view}
   <Modal label={t(view === 'demo' ? 'learn.practice' : 'learn.learn')} width="760px" {close}>
-    <div class="heading" data-learning-dialog>
-      <h2>{t(view === 'demo' ? 'learn.practice' : 'learn.learn')}</h2>
-      <button type="button" onclick={close}>{t(common.close)}</button>
-    </div>
-    {#if view === 'learn'}
-      <p>{t('learn.learnHelp')}</p>
-      {#if error}<p role="alert">{error}</p>{/if}
-      <div class="guide-filters">
-        <label
-          ><span class="sr-only">{t('guides.library.search')}</span><input
-            type="search"
-            bind:value={search}
-            placeholder={t('guides.library.search')}
-          /></label
-        >
-        <FilterSelect
-          label={t('guides.library.category')}
-          hideLabel
-          value={category}
-          options={[
-            { value: 'all', label: t('guides.library.all') },
-            ...groups.map((value) => ({ value, label: t(keys.guides.groups[value]) })),
-          ]}
-          onchange={(value) => (category = value)}
-        />
+    <div class="learn-dialog">
+      <div class="heading" data-learning-dialog>
+        <h2>{t(view === 'demo' ? 'learn.practice' : 'learn.learn')}</h2>
+        <button type="button" onclick={close}>{t(common.close)}</button>
       </div>
-      <p class="guide-progress" role="status">
-        {t('guides.library.progress', { done, total: available.length })}
-      </p>
-      <div class="lessons">
-        {#each visible as guide}<button
-            type="button"
-            class="lesson"
-            data-guide-id={guide.id}
-            onclick={() => void startGuide(guide.id)}
+      {#if view === 'learn'}
+        <p>{t('learn.learnHelp')}</p>
+        {#if error}<p role="alert">{error}</p>{/if}
+        <div class="guide-filters">
+          <label
+            ><span class="sr-only">{t('guides.library.search')}</span><input
+              type="search"
+              bind:value={search}
+              placeholder={t('guides.library.search')}
+            /></label
           >
-            <span class="lesson-icon"><Icon name={guide.icon} /></span>
-            <span class="lesson-copy"
-              ><strong>{t(guide.title)}</strong><small>{t(guide.description)}</small><span
-                class="lesson-meta"
-                >{t('guides.library.steps', {
-                  count: guideSteps(guide, canEdit, hasFolders).length,
-                })}{#if completed.includes(guide.id)}<span class="completed"
-                    >{t('guides.library.completed')}</span
-                  >{/if}</span
-              ></span
-            ><span aria-hidden="true">→</span>
-          </button>{/each}
-        {#if !visible.length}<p role="status">{t('guides.library.noResults')}</p>{/if}
-      </div>
-      <button
-        type="button"
-        class="lesson demo-entry"
-        onclick={() => {
-          reset();
-          view = 'demo';
-        }}
-      >
-        <span class="lesson-icon"><Icon name="play" /></span><span class="lesson-copy"
-          ><strong>{t('learn.demo')}</strong><small>{t('learn.demoHelp')}</small></span
-        ><span aria-hidden="true">→</span>
-      </button>
-    {:else}
-      <div class="demo-heading">
-        <span class="demo-safe">{t('learn.demoSafe')}</span><button
+          <FilterSelect
+            label={t('guides.library.category')}
+            hideLabel
+            value={category}
+            options={[
+              { value: 'all', label: t('guides.library.all') },
+              ...groups.map((value) => ({ value, label: t(keys.guides.groups[value]) })),
+            ]}
+            onchange={(value) => (category = value)}
+          />
+        </div>
+        <p class="guide-progress" role="status">
+          {t('guides.library.progress', { done, total: available.length })}
+        </p>
+        <div class="lessons">
+          {#each visible as guide}<button
+              type="button"
+              class="lesson"
+              data-guide-id={guide.id}
+              onclick={() => void startGuide(guide.id)}
+            >
+              <span class="lesson-icon"><Icon name={guide.icon} /></span>
+              <span class="lesson-copy"
+                ><strong>{t(guide.title)}</strong><small>{t(guide.description)}</small><span
+                  class="lesson-meta"
+                  >{t('guides.library.steps', {
+                    count: guideSteps(guide, canEdit, hasFolders).length,
+                  })}{#if completed.includes(guide.id)}<span class="completed"
+                      >{t('guides.library.completed')}</span
+                    >{/if}</span
+                ></span
+              ><span aria-hidden="true">→</span>
+            </button>{/each}
+          {#if !visible.length}<p role="status">{t('guides.library.noResults')}</p>{/if}
+        </div>
+        <button
           type="button"
-          data-guide="practice-start"
-          disabled={$tutorialActive}
-          onclick={() => void startGuide('practice')}>{t('guides.practice.title')}</button
+          class="lesson demo-entry"
+          onclick={() => {
+            reset();
+            view = 'demo';
+          }}
         >
-      </div>
-      <p>{t('learn.demoPrompt')}</p>
-      <div class="practice-grid" data-guide="practice-grid">
-        {#each ['learn.sceneFocus', 'learn.sceneBreak'] as const as item}<button
+          <span class="lesson-icon"><Icon name="play" /></span><span class="lesson-copy"
+            ><strong>{t('learn.demo')}</strong><small>{t('learn.demoHelp')}</small></span
+          ><span aria-hidden="true">→</span>
+        </button>
+      {:else}
+        <div class="demo-heading">
+          <span class="demo-safe">{t('learn.demoSafe')}</span><button
             type="button"
-            data-guide={item === 'learn.sceneBreak' ? 'practice-scene' : undefined}
-            aria-pressed={scene === item}
-            onclick={() => choose(item)}
-            ><Icon name="folder" size={28} /><strong>{t(item)}</strong><small
-              >{scene === item ? t(common.on) : t(common.off)}</small
+            data-guide="practice-start"
+            disabled={$tutorialActive}
+            onclick={() => void startGuide('practice')}>{t('guides.practice.title')}</button
+          >
+        </div>
+        <p>{t('learn.demoPrompt')}</p>
+        <div class="practice-grid" data-guide="practice-grid">
+          {#each ['learn.sceneFocus', 'learn.sceneBreak'] as const as item}<button
+              type="button"
+              data-guide={item === 'learn.sceneBreak' ? 'practice-scene' : undefined}
+              aria-pressed={scene === item}
+              onclick={() => choose(item)}
+              ><Icon name="folder" size={28} /><strong>{t(item)}</strong><small
+                >{scene === item ? t(common.on) : t(common.off)}</small
+              ></button
+            >{/each}
+          <button
+            type="button"
+            data-guide="practice-microphone"
+            aria-pressed={microphone}
+            onclick={() => toggle('microphone')}
+            ><Icon name="microphone" size={28} /><strong>{t('audio.microphone')}</strong><small
+              >{t(microphone ? 'common.on' : 'common.off')}</small
             ></button
-          >{/each}
-        <button
-          type="button"
-          data-guide="practice-microphone"
-          aria-pressed={microphone}
-          onclick={() => toggle('microphone')}
-          ><Icon name="microphone" size={28} /><strong>{t('audio.microphone')}</strong><small
-            >{t(microphone ? 'common.on' : 'common.off')}</small
-          ></button
-        >
-        <button
-          type="button"
-          data-guide="practice-recording"
-          aria-pressed={recording}
-          onclick={() => toggle('recording')}
-          ><span class="record-dot" class:recording></span><strong>{t('learn.record')}</strong
-          ><small>{t(recording ? 'common.on' : 'common.off')}</small></button
-        >
-      </div>
-      <p class="practice-feedback" role="status">{feedback || t('learn.demoSafe')}</p>
-      <div class="row">
-        <button type="button" data-guide="practice-reset" onclick={reset}
-          >{t('learn.resetDemo')}</button
-        ><button type="button" onclick={() => (view = 'learn')}>{t(common.back)}</button>
-      </div>
-    {/if}
+          >
+          <button
+            type="button"
+            data-guide="practice-recording"
+            aria-pressed={recording}
+            onclick={() => toggle('recording')}
+            ><span class="record-dot" class:recording></span><strong>{t('learn.record')}</strong
+            ><small>{t(recording ? 'common.on' : 'common.off')}</small></button
+          >
+        </div>
+        <p class="practice-feedback" role="status">{feedback || t('learn.demoSafe')}</p>
+        <div class="row">
+          <button type="button" data-guide="practice-reset" onclick={reset}
+            >{t('learn.resetDemo')}</button
+          ><button type="button" onclick={() => (view = 'learn')}>{t(common.back)}</button>
+        </div>
+      {/if}
+    </div>
   </Modal>
 {/if}
