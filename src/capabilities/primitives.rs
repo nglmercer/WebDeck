@@ -144,7 +144,7 @@ impl CapabilityHost for Platform {
             }
             "capture.pick" => color_picker(context),
             "system.exit" => {
-                self.shutdown.notify_one();
+                self.shutdown.notify_waiters();
                 Ok(json!({}))
             }
             "system.power" => {

@@ -64,6 +64,7 @@ fn load_tray_icon() -> Result<Icon> {
 enum TrayEvent {
     Menu(MenuEvent),
     Icon(TrayIconEvent),
+    Shutdown,
 }
 pub fn run(
     url: String,
@@ -102,6 +103,12 @@ pub fn run(
     TrayIconEvent::set_event_handler(Some(move |e| {
         let _ = proxy.send_event(TrayEvent::Icon(e));
     }));
+    let proxy = events.create_proxy();
+    let shutdown_signal = shutdown.clone();
+    runtime.spawn(async move {
+        shutdown_signal.notified().await;
+        let _ = proxy.send_event(TrayEvent::Shutdown);
+    });
     let menu = Menu::new();
     let mut language = config.language();
     let labels = menu_labels(&language)?;
@@ -169,8 +176,11 @@ pub fn run(
                     }
                 }
             }
+            Event::UserEvent(TrayEvent::Shutdown) => {
+                *flow = ControlFlow::Exit;
+            }
             Event::UserEvent(TrayEvent::Menu(e)) if e.id == quit.id() => {
-                shutdown.notify_one();
+                shutdown.notify_waiters();
                 *flow = ControlFlow::Exit;
             }
             Event::UserEvent(TrayEvent::Menu(e)) if e.id == qr.id() => {

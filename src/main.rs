@@ -51,7 +51,7 @@ fn main() {
     #[cfg(target_os = "macos")]
     if !args.no_tray {
         let (sender, receiver) = std::sync::mpsc::channel();
-        std::thread::spawn(move || {
+        let backend = std::thread::spawn(move || {
             let runtime = tokio::runtime::Runtime::new().expect("tokio runtime");
             if let Err(e) = runtime.block_on(start(args, Some(sender))) {
                 webdeck::desktop::report_error(&e.to_string());
@@ -62,16 +62,21 @@ fn main() {
             webdeck::desktop::report_error("WebDeck backend stopped before the tray could start");
             std::process::exit(1);
         };
-        if let Err(e) = webdeck::desktop::run(
+        let result = webdeck::desktop::run(
             request.url,
             request.qr_url,
             request.network,
             request.runtime,
             request.shutdown.clone(),
             request.config,
-        ) {
+        );
+        request.shutdown.notify_waiters();
+        if backend.join().is_err() {
+            webdeck::desktop::report_error("WebDeck backend stopped unexpectedly");
+            std::process::exit(1);
+        }
+        if let Err(e) = result {
             webdeck::desktop::report_error(&format!("Tray: {e}"));
-            request.shutdown.notify_one();
             std::process::exit(1);
         }
         return;
@@ -221,7 +226,7 @@ async fn start(
                     tray_config,
                 ) {
                     webdeck::desktop::report_error(&format!("Tray: {e}"));
-                    notify.notify_one();
+                    notify.notify_waiters();
                 }
             });
         }
