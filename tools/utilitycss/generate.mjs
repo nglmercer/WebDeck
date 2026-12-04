@@ -43,6 +43,7 @@ try {
     'frontend/src/features/editor/ActionPickerModal.svelte',
     'frontend/src/features/editor/IconPickerModal.svelte',
     'frontend/src/features/editor/KeyPickerPanel.svelte',
+    'frontend/src/features/editor/MapField.svelte',
     'frontend/src/features/pairing/PairingApprovals.svelte',
     'frontend/src/features/pairing/PairingView.svelte',
     'frontend/src/components/NumberField.svelte',
