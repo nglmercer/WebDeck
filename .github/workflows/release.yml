@@ -25,7 +25,7 @@ env:
 jobs:
   validate:
     name: Validate release tag
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -103,7 +103,7 @@ jobs:
       matrix:
         include:
           - platform: linux
-            os: ubuntu-24.04
+            os: ubuntu-26.04
           - platform: windows
             os: windows-2025
     runs-on: ${{ matrix.os }}
@@ -223,7 +223,7 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [validate, build]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write

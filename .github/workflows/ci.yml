@@ -226,6 +226,63 @@ jobs:
           path: target/cargo-timings/
           if-no-files-found: ignore
 
+  macos:
+    name: macOS native
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-v3-line-tables
+          cache-on-failure: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            runtime/package-lock.json
+
+      # Debug Rust tests serve frontend/dist directly, so build it first.
+      - name: Build frontend and embedded plugin runtime
+        run: |
+          npm ci --no-audit --no-fund --prefix frontend
+          npm ci --no-audit --no-fund --prefix runtime
+          npm run build --prefix runtime
+          npm run build --prefix frontend
+
+      - name: macOS Rust formatting and Clippy
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+
+      - name: macOS Rust unit and integration tests
+        run: cargo test --locked --timings --all-targets
+
+      - name: Test macOS native plugin process isolation
+        env:
+          WEBDECK_TRUSTED_FIXTURE: target/debug/examples/trusted-plugin
+        run: |
+          cargo build --locked --example trusted-plugin
+          cargo test --locked --test runtime trusted_process_fixture -- --ignored
+
+      - name: Build macOS host binaries
+        run: cargo build --locked --timings --bins
+
+      - name: Upload Cargo timing reports
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cargo-timings-macos
+          path: target/cargo-timings/
+          if-no-files-found: ignore
+
   windows:
     name: Windows native, browser and packaging
     runs-on: windows-2025
