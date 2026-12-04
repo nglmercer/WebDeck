@@ -1204,3 +1204,177 @@ progress {
     grid-row: 1;
   }
 }
+
+/* Audio editor waveform and transport recipes. */
+.audio-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.audio-fields .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+.audio-fields .text-button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+.audio-fields .waveform {
+  padding: 32px 14px 10px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.audio-fields .track {
+  height: 72px;
+  position: relative;
+  margin: 0 4px;
+}
+.audio-fields .track > svg {
+  width: 100%;
+  height: 72px;
+  display: block;
+}
+.audio-fields .seek {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+.audio-fields .playhead {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--text);
+  pointer-events: none;
+}
+.audio-fields .trim-handle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.audio-fields .trim-handle > span {
+  width: 7px;
+  background: var(--accent);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--surface);
+}
+.audio-fields .trim-handle > span::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 10px;
+  margin: 8px auto;
+  border-radius: 2px;
+  background: var(--canvas);
+}
+.audio-fields .trim-handle[aria-disabled='true'] {
+  display: none;
+}
+.audio-fields .ruler {
+  height: 6px;
+  border-top: 1px solid var(--border);
+  background: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px 10%);
+  margin: 0 4px;
+}
+.audio-fields .cursor-guide {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--text-muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.audio-fields .time-tooltip {
+  position: absolute;
+  top: -26px;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.audio-fields .transport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+}
+.audio-fields .play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 10px;
+  border-radius: 50%;
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+.audio-fields .time-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.audio-fields label {
+  margin: 0;
+}
+.audio-fields .time-fields input,
+.audio-fields .time-fields output {
+  display: block;
+  width: 100%;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  padding: 8px;
+  border-radius: 6px;
+}
+.audio-fields .time-fields output {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+.audio-fields .output-device {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 550;
+}
+.audio-fields select {
+  font-weight: 400;
+}
+.audio-fields .error {
+  margin: 0;
+  color: var(--error-text);
+  font-size: 0.8rem;
+}
+.audio-fields .loading {
+  opacity: 0.5;
+}
+@media (max-width: 420px) {
+  .audio-fields .time-fields {
+    gap: 8px;
+  }
+  .audio-fields .time-fields input,
+  .audio-fields .time-fields output {
+    padding: 8px 4px;
+    font-size: 0.72rem;
+  }
+}
