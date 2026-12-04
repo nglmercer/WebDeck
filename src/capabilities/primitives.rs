@@ -104,6 +104,8 @@ impl CapabilityHost for Platform {
                 return run_at(context.deadline, "wmctrl", &["-a", &target]);
                 #[cfg(windows)]
                 return windows_foreground(&target);
+                #[cfg(target_os = "macos")]
+                return run_at(context.deadline, "open", &["-a", &target]);
                 #[allow(unreachable_code)]
                 Err(unsupported())
             }

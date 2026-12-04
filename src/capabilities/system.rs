@@ -7,6 +7,26 @@ pub(super) fn power(action: &str, _deadline: Instant) -> Result<Value> {
     } else {
         run_at(_deadline, "systemctl", &[action])
     };
+    #[cfg(target_os = "macos")]
+    return match action {
+        "poweroff" => run_at(
+            _deadline,
+            "osascript",
+            &["-e", "tell app \"System Events\" to shut down"],
+        ),
+        "reboot" => run_at(
+            _deadline,
+            "osascript",
+            &["-e", "tell app \"System Events\" to restart"],
+        ),
+        "suspend" => run_at(_deadline, "pmset", &["sleepnow"]),
+        "lock" => run_at(
+            _deadline,
+            "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession",
+            &["-suspend"],
+        ),
+        _ => Err(unsupported()),
+    };
     #[cfg(windows)]
     return match action {
         "poweroff" => run_at(_deadline, "shutdown", &["/s", "/f", "/t", "0"]),
@@ -33,6 +53,8 @@ pub(super) fn screensaver_settings(_deadline: Instant) -> Result<Value> {
     );
     #[cfg(target_os = "linux")]
     return run_at(_deadline, "systemsettings", &["kcm_screenlocker"]);
+    #[cfg(target_os = "macos")]
+    return run_at(_deadline, "open", &["-b", "com.apple.ScreenSaver.Engine"]);
     #[allow(unreachable_code)]
     Err(unsupported())
 }
@@ -51,6 +73,13 @@ pub(super) fn screensaver(mode: &str, _deadline: Instant) -> Result<Value> {
                 "org.freedesktop.ScreenSaver.SimulateUserActivity",
             ],
         ),
+        _ => Err(Error::invalid()),
+    };
+    #[cfg(target_os = "macos")]
+    return match mode {
+        "start" => run_at(_deadline, "open", &["-b", "com.apple.ScreenSaver.Engine"]),
+        "stop" => key(&["ctrl".into()], _deadline),
+        "display_off" => run_at(_deadline, "pmset", &["displaysleepnow"]),
         _ => Err(Error::invalid()),
     };
     #[cfg(windows)]

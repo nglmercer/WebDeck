@@ -16,7 +16,10 @@ pub(super) fn map_key(s: &str) -> Result<Key> {
         "space" => Key::Space,
         "backspace" => Key::Backspace,
         "delete" => Key::Delete,
+        #[cfg(any(windows, target_os = "linux"))]
         "insert" => Key::Insert,
+        #[cfg(target_os = "macos")]
+        "insert" => return Err(unsupported()),
         "capslock" => Key::CapsLock,
         #[cfg(any(windows, target_os = "linux"))]
         "numlock" => Key::Numlock,
@@ -67,10 +70,22 @@ pub(super) fn map_key(s: &str) -> Result<Key> {
         "f18" => Key::F18,
         "f19" => Key::F19,
         "f20" => Key::F20,
+        #[cfg(any(windows, target_os = "linux"))]
         "f21" => Key::F21,
+        #[cfg(target_os = "macos")]
+        "f21" => return Err(unsupported()),
+        #[cfg(any(windows, target_os = "linux"))]
         "f22" => Key::F22,
+        #[cfg(target_os = "macos")]
+        "f22" => return Err(unsupported()),
+        #[cfg(any(windows, target_os = "linux"))]
         "f23" => Key::F23,
+        #[cfg(target_os = "macos")]
+        "f23" => return Err(unsupported()),
+        #[cfg(any(windows, target_os = "linux"))]
         "f24" => Key::F24,
+        #[cfg(target_os = "macos")]
+        "f24" => return Err(unsupported()),
 
         _ => {
             if s.chars().count() != 1 {
@@ -150,8 +165,15 @@ mod tests {
     use super::*;
     #[test]
     fn every_function_key_maps_and_failed_press_releases_in_reverse() {
-        for n in 1..=24 {
+        for n in 1..=20 {
             assert!(map_key(&format!("F{n}")).is_ok());
+        }
+        for n in 21..=24 {
+            if cfg!(target_os = "macos") {
+                assert!(map_key(&format!("F{n}")).is_err());
+            } else {
+                assert!(map_key(&format!("F{n}")).is_ok());
+            }
         }
         let mut events = Vec::new();
         let result = perform_chord(

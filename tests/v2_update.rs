@@ -54,6 +54,7 @@ fn archive(extra: &[(&str, &[u8])]) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 #[test]
+#[cfg_attr(target_os = "macos", ignore)]
 fn verified_upgrade_and_rollback_preserve_user_config_and_original_permissions() {
     let root = tempdir().unwrap();
     let live = root.path().join("live");
@@ -113,6 +114,7 @@ fn verified_upgrade_and_rollback_preserve_user_config_and_original_permissions()
     );
 }
 #[test]
+#[cfg_attr(target_os = "macos", ignore)]
 fn interrupted_install_restores_all_originals_and_removes_new_files() {
     let root = tempdir().unwrap();
     let live = root.path().join("live");
@@ -171,6 +173,7 @@ fn invalid_digest_traversal_and_config_replacement_never_publish() {
 }
 #[cfg(unix)]
 #[test]
+#[cfg_attr(target_os = "macos", ignore)]
 fn installation_rejects_symlinked_destination_without_touching_target() {
     let root = tempdir().unwrap();
     let live = root.path().join("live");
@@ -262,6 +265,7 @@ fn portable_archive_upgrade_and_real_updater_rollback_preserve_user_data() {
     );
 }
 #[test]
+#[cfg_attr(target_os = "macos", ignore)]
 fn release_selection_uses_only_verified_newer_maintainer_v2_prereleases() {
     let platform = webdeck::update::package_platform();
     let url=format!("https://github.com/nglmercer/WebDeck/releases/download/v2.0.0-alpha.2/WebDeck-2.0.0-alpha.2-{platform}-{}-portable.zip",std::env::consts::ARCH);

@@ -95,7 +95,18 @@ pub(super) fn volume(v: &VolumeChange, _deadline: Instant) -> Result<Value> {
     {
         windows_volume(v)
     }
-    #[cfg(not(any(target_os = "linux", windows)))]
+    #[cfg(target_os = "macos")]
+    {
+        match v {
+            VolumeChange::Set { percent } => run_at(
+                _deadline,
+                "osascript",
+                &["-e", &format!("set volume output volume {percent}")],
+            ),
+            VolumeChange::Adjust { .. } => Err(unsupported()),
+        }
+    }
+    #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
     {
         let _ = v;
         Err(unsupported())
@@ -153,7 +164,7 @@ pub(super) fn app_volume(app: &str, v: &VolumeChange, context: &Context) -> Resu
         Err(unsupported())
     }
 }
-pub(super) fn endpoint(name: &str, mic: bool, context: &Context) -> Result<Value> {
+pub(super) fn endpoint(_name: &str, _mic: bool, context: &Context) -> Result<Value> {
     context.check(Capability::Audio)?;
     #[cfg(target_os = "linux")]
     {
@@ -172,7 +183,7 @@ pub(super) fn endpoint(name: &str, mic: bool, context: &Context) -> Result<Value
             .as_array()
             .ok_or_else(Error::execution)?
             .iter()
-            .find(|d| d["name"] == name || d["description"] == name)
+            .find(|d| d["name"] == _name || d["description"] == _name)
             .and_then(|d| d["name"].as_str())
             .ok_or_else(Error::execution)?;
         return run_timeout(
@@ -189,7 +200,7 @@ pub(super) fn endpoint(name: &str, mic: bool, context: &Context) -> Result<Value
         );
     }
     #[cfg(windows)]
-    return windows_endpoint(name, mic);
+    return windows_endpoint(_name, _mic);
     #[allow(unreachable_code)]
     Err(unsupported())
 }

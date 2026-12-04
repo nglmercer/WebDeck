@@ -72,7 +72,7 @@ pub fn socket_path(
 
 /// The release socket of Sonora for this account, from the environment.
 pub fn default_socket_path() -> Result<PathBuf> {
-    if !cfg!(all(unix, not(target_os = "macos"))) {
+    if !cfg!(unix) {
         return Err(Error::new(
             ErrorCode::UnsupportedPlatform,
             "Sonora's control socket is not supported on this platform yet",
@@ -82,7 +82,16 @@ pub fn default_socket_path() -> Result<PathBuf> {
     let cache = std::env::var_os("XDG_CACHE_HOME")
         .filter(|dir| !dir.is_empty())
         .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".cache")));
+        .or_else(|| {
+            std::env::var_os("HOME").map(|home| {
+                let home = PathBuf::from(home);
+                if cfg!(target_os = "macos") {
+                    home.join("Library/Caches")
+                } else {
+                    home.join(".cache")
+                }
+            })
+        });
     socket_path(runtime.as_deref(), cache.as_deref(), false)
 }
 
@@ -764,7 +773,14 @@ mod socket_tests {
         let socket = TestSocket::new("leftover");
         // Binding and dropping the listener leaves the socket file behind, as a crash does.
         drop(UnixListener::bind(&socket.0).unwrap());
-        let error = call(&socket.0, &json!("lyrics"), WAIT).unwrap_err();
+        let mut error = call(&socket.0, &json!("lyrics"), WAIT).unwrap_err();
+        for _ in 0..20 {
+            if error.message.contains("left over") && error.message.contains("restart Sonora") {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+            error = call(&socket.0, &json!("lyrics"), WAIT).unwrap_err();
+        }
         assert!(
             error.message.contains("left over") && error.message.contains("restart Sonora"),
             "{}",

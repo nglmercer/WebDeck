@@ -33,7 +33,12 @@ impl Metrics for NoMetrics {
 struct Temp(PathBuf);
 impl Temp {
     fn new(name: &str) -> Self {
-        let path = std::env::temp_dir().join(format!(
+        let path = if cfg!(target_os = "macos") {
+            PathBuf::from("/tmp")
+        } else {
+            std::env::temp_dir()
+        }
+        .join(format!(
             "webdeck-sonora-plugin-{name}-{}",
             domain::id().unwrap()
         ));
