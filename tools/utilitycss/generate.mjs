@@ -45,6 +45,8 @@ try {
     'frontend/src/features/editor/KeyPickerPanel.svelte',
     'frontend/src/features/editor/MapField.svelte',
     'frontend/src/features/editor/AudioFields.svelte',
+    'frontend/src/features/editor/KeySelector.svelte',
+    'frontend/src/features/editor/ButtonEditorDialog.svelte',
     'frontend/src/features/pairing/PairingApprovals.svelte',
     'frontend/src/features/pairing/PairingView.svelte',
     'frontend/src/components/NumberField.svelte',
