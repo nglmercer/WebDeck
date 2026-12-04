@@ -32,30 +32,3 @@
       select={(name) => onSelect(`icon:${name}`)}
     />{/if}
 </div>
-
-<style>
-  .icon-field {
-    min-width: 0;
-  }
-  .label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  .trigger {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 42px;
-    text-align: left;
-  }
-  .trigger span {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-</style>

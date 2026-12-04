@@ -97,15 +97,3 @@
     placeholder={t('forms.apps.placeholder')}
   />{#if unavailable}<p role="status">{t('forms.apps.unavailable')}</p>{/if}
 </div>
-
-<style>
-  .application-field {
-    min-width: 0;
-  }
-  .application-field p {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    line-height: 1.5;
-    margin: 6px 0;
-  }
-</style>

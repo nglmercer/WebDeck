@@ -32,11 +32,3 @@
       onchange(value.type === 'set' ? { type: 'set', percent } : { type: 'adjust', percent })}
   />
 </div>
-
-<style>
-  .volume-editor {
-    display: grid;
-    gap: 16px;
-    min-width: 0;
-  }
-</style>

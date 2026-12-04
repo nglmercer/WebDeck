@@ -590,3 +590,139 @@ progress {
     @apply flex-col gap-[6px] text-[length:0.75rem];
   }
 }
+
+/* Editor field compositions. */
+.configuration-only {
+  @apply m-0 grid min-w-0 gap-4 p-0;
+  border: 0;
+}
+
+.application-field {
+  @apply min-w-0;
+}
+
+.application-field > p {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.fields {
+  @apply grid;
+  gap: 0 12px;
+}
+
+.source-file {
+  @apply relative min-w-0;
+}
+
+.source-file .source-actions {
+  @apply mt-[6px] flex flex-wrap items-center gap-[6px];
+}
+
+.source-file .text-button {
+  @apply inline-flex min-h-11 items-center justify-center gap-[6px] border-transparent bg-transparent p-[6px] text-[length:0.78rem] [color:var(--accent)];
+}
+
+.source-file .remove {
+  margin-left: auto;
+}
+
+.source-file .validity-proxy {
+  @apply pointer-events-none absolute h-px w-px p-0 opacity-0;
+  border: 0;
+}
+
+.source-file p {
+  font-size: 0.75rem;
+  color: var(--error-text);
+  margin: 4px 0;
+}
+
+.http-fields {
+  @apply grid min-w-0 gap-4;
+}
+
+.http-fields .request {
+  @apply grid gap-[10px];
+  align-items: end;
+  grid-template-columns: 125px minmax(0, 1fr);
+}
+
+.http-fields .request label {
+  @apply m-0 min-w-0 text-[length:0.8rem] [color:var(--text-muted)];
+  line-height: normal;
+}
+
+.http-fields .request input {
+  @apply mt-[6px] block min-h-11 w-full text-[length:0.82rem];
+}
+
+.http-fields .timeout {
+  max-width: 190px;
+}
+
+.icon-field {
+  @apply min-w-0;
+}
+
+.icon-field .label {
+  @apply mb-[6px] block text-[length:0.8rem] [color:var(--text-muted)];
+}
+
+.icon-field .trigger {
+  @apply flex w-full items-center gap-[10px] text-left;
+  min-height: 42px;
+}
+
+.icon-field .trigger span {
+  @apply min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.image-sources .source-actions {
+  @apply mt-2 flex flex-wrap justify-end gap-4;
+}
+
+.image-sources .text-button {
+  @apply bg-transparent px-0 py-1 text-[length:0.75rem] [color:var(--accent)];
+  border: 0;
+}
+
+.image-sources .url-source {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+}
+
+.image-sources .url-source label:first-child {
+  margin-top: 0;
+}
+
+.image-sources .local-actions {
+  @apply flex flex-wrap justify-end gap-2;
+}
+
+.image-sources .local-actions button {
+  font-size: 0.8rem;
+}
+
+.image-sources .url-source > button {
+  @apply block text-[length:0.8rem];
+  margin-left: auto;
+}
+
+.script-source {
+  @apply grid min-w-0 gap-[14px];
+}
+
+.volume-editor {
+  @apply grid min-w-0 gap-4;
+}
+
+@media (max-width: 380px) {
+  .http-fields .request {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+}

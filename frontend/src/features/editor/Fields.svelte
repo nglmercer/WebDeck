@@ -207,10 +207,3 @@
   >
 {/if}
 {#if error}<p id={errorId} role="alert">{t.message(error)}</p>{/if}
-
-<style>
-  .fields {
-    display: grid;
-    gap: 0 12px;
-  }
-</style>

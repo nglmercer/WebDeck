@@ -60,11 +60,3 @@
       onchange={(source) => onchange({ type: 'file', source })}
     />{/if}
 </div>
-
-<style>
-  .script-source {
-    display: grid;
-    gap: 14px;
-    min-width: 0;
-  }
-</style>

@@ -61,39 +61,3 @@
     />
   </div>
 </div>
-
-<style>
-  .http-fields {
-    display: grid;
-    gap: 16px;
-    min-width: 0;
-  }
-  .request {
-    display: grid;
-    grid-template-columns: 125px minmax(0, 1fr);
-    gap: 10px;
-    align-items: end;
-  }
-  .request label {
-    margin: 0;
-    min-width: 0;
-    font-size: 0.8rem;
-    line-height: normal;
-    color: var(--text-muted);
-  }
-  .request input {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    margin-top: 6px;
-    font-size: 0.82rem;
-  }
-  .timeout {
-    max-width: 190px;
-  }
-  @media (max-width: 380px) {
-    .request {
-      grid-template-columns: 105px minmax(0, 1fr);
-    }
-  }
-</style>

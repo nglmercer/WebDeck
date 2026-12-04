@@ -198,14 +198,3 @@
       label={t('editor.arguments')}
     />{/if}
 </fieldset>
-
-<style>
-  .configuration-only {
-    display: grid;
-    gap: 16px;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-  }
-</style>
