@@ -20,7 +20,9 @@
     "demo:capture": "node ../tools/demo/capture.mjs",
     "test:devices": "playwright test --config devices.config.ts",
     "i18n:generate": "node ../tools/i18n/generate.mjs",
-    "i18n:audit": "node ../tools/i18n/audit.mjs"
+    "i18n:audit": "node ../tools/i18n/audit.mjs",
+    "utility-css": "node ../tools/utilitycss/generate.mjs",
+    "utility-css:check": "node ../tools/utilitycss/generate.mjs --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

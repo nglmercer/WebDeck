@@ -149,6 +149,7 @@ node tools/contracts/generate.mjs --check
 node tools/validation/v2-only.mjs
 cargo test --locked --all-targets
 cargo clippy --locked --all-targets --all-features -- -D warnings
+npm run utility-css:check --prefix frontend
 npm run check:components --prefix frontend
 npm run typecheck --prefix frontend
 npm test --prefix frontend

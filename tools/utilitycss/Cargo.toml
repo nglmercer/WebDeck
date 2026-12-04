@@ -1,0 +1,12 @@
+[package]
+name = "webdeck-utilitycss"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Build-time utility CSS compiler tool for WebDeck frontend surfaces"
+publish = false
+
+[dependencies]
+utilitycss-compiler = { git = "https://github.com/nglmercer/tailwind-rs", rev = "e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b" }
+utilitycss-diagnostics = { git = "https://github.com/nglmercer/tailwind-rs", rev = "e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b" }
+utilitycss-span = { git = "https://github.com/nglmercer/tailwind-rs", rev = "e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b" }

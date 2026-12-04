@@ -1173,6 +1173,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "cssparser"
+version = "0.37.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c9cdaae01d5ed7882b04d795e7f752f46ff52d2fa3b50a20d28c464510bba98"
+dependencies = [
+ "cssparser-macros",
+ "dtoa-short",
+ "itoa",
+ "phf 0.13.1",
+ "smallvec",
+]
+
+[[package]]
+name = "cssparser-macros"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
+dependencies = [
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "darling"
 version = "0.20.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1376,6 +1399,21 @@ name = "dpi"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
+
+[[package]]
+name = "dtoa"
+version = "1.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c3cf4824e2d5f025c7b531afcb2325364084a16806f6d47fbc1f5fbd9960590"
+
+[[package]]
+name = "dtoa-short"
+version = "0.3.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd1511a7b6a56299bd043a9c167a6d2bfb37bf84a6dfceaba651168adfb43c87"
+dependencies = [
+ "dtoa",
+]
 
 [[package]]
 name = "dunce"
@@ -6366,6 +6404,102 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
 
 [[package]]
+name = "utilitycss-compiler"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+ "serde_json",
+ "utilitycss-css-ir",
+ "utilitycss-diagnostics",
+ "utilitycss-scanner",
+ "utilitycss-span",
+ "utilitycss-syntax",
+ "utilitycss-theme",
+ "utilitycss-utilities",
+ "utilitycss-variants",
+]
+
+[[package]]
+name = "utilitycss-css-ir"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "cssparser",
+ "serde",
+]
+
+[[package]]
+name = "utilitycss-diagnostics"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+ "utilitycss-span",
+]
+
+[[package]]
+name = "utilitycss-scanner"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "utilitycss-span",
+]
+
+[[package]]
+name = "utilitycss-span"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "utilitycss-syntax"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+ "utilitycss-diagnostics",
+ "utilitycss-span",
+]
+
+[[package]]
+name = "utilitycss-theme"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "utilitycss-utilities"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "cssparser",
+ "serde",
+ "utilitycss-css-ir",
+ "utilitycss-diagnostics",
+ "utilitycss-span",
+ "utilitycss-syntax",
+ "utilitycss-theme",
+]
+
+[[package]]
+name = "utilitycss-variants"
+version = "0.1.0"
+source = "git+https://github.com/nglmercer/tailwind-rs?rev=e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b#e83c7c7356d4d452e5a0f29f403cc93a0d01cf4b"
+dependencies = [
+ "serde",
+ "utilitycss-css-ir",
+ "utilitycss-diagnostics",
+ "utilitycss-span",
+ "utilitycss-syntax",
+ "utilitycss-theme",
+]
+
+[[package]]
 name = "uuid"
 version = "1.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6778,6 +6912,15 @@ dependencies = [
  "xcb",
  "zbus",
  "zip",
+]
+
+[[package]]
+name = "webdeck-utilitycss"
+version = "0.1.0"
+dependencies = [
+ "utilitycss-compiler",
+ "utilitycss-diagnostics",
+ "utilitycss-span",
 ]
 
 [[package]]

@@ -1,2 +1,4 @@
 src/lib/contracts.ts
 src/lib/generated-schema.ts
+
+src/styles/utility.generated.css

@@ -14,12 +14,14 @@
     width?: string;
     nonModal?: boolean;
   } = $props();
+  const MODAL_CLASSES =
+    'fixed inset-0 [margin:auto] flex h-max max-h-[90dvh] w-[min(var(--modal-width),calc(100%_-_32px))] flex-col gap-2.5 overflow-auto rounded-lg border border-solid border-[#ffffff25] bg-[var(--surface)] p-5 [box-shadow:var(--shadow-dialog)] backdrop:bg-[#0009]';
 </script>
 
 <dialog
   use:modal={{ modal: !nonModal }}
-  class="deck-menu"
-  class:non-modal={nonModal}
+  class={`deck-menu ${MODAL_CLASSES}`}
+  class:z-[24]={nonModal}
   onkeydown={(event) => {
     if (nonModal && event.key === 'Escape') {
       event.preventDefault();
@@ -38,33 +40,9 @@
 </dialog>
 
 <style>
-  .non-modal {
-    z-index: 24;
-  }
-  .deck-menu {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(var(--modal-width), calc(100% - 32px));
-    height: max-content;
-    max-height: 90dvh;
-    overflow: auto;
-    background: var(--surface);
-    color: inherit;
-    border: 1px solid #ffffff25;
-    border-radius: 8px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: var(--shadow-dialog);
-  }
   .deck-menu :global(p) {
     font-size: 0.8rem;
     color: var(--text-muted);
     line-height: 1.5;
-  }
-  .deck-menu::backdrop {
-    background: #0009;
   }
 </style>

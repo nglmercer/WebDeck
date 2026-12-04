@@ -65,9 +65,10 @@ jobs:
           node tools/contracts/generate.mjs --check
           node tools/validation/v2-only.mjs
 
-      - name: Check frontend formatting, i18n, components and types
+      - name: Check frontend formatting, utility CSS, i18n, components and types
         run: |
           npm run format:check --prefix frontend
+          npm run utility-css:check --prefix frontend
           npm run check:contracts --prefix frontend
           npm run check:i18n --prefix frontend
           npm run check:components --prefix frontend

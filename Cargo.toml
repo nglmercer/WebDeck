@@ -130,3 +130,7 @@ tower = { version = "0.5", features = ["util"] }
 [profile.release]
 # Portable packaging is handled by src/bin/package.rs
 # (see docs/build-release.md); keep a plain release profile here.
+
+[workspace]
+members = ["tools/utilitycss"]
+resolver = "2"
