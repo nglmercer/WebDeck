@@ -61,7 +61,7 @@
 </script>
 
 <Modal label={t('icons.selectIcon')} {close} width="680px">
-  <div class="picker">
+  <div class="picker icon-picker">
     <header>
       <h2>{t('icons.selectIcon')}</h2>
       <button type="button" aria-label={t('editor.closeEditor')} onclick={close}
@@ -116,91 +116,3 @@
     </footer>
   </div>
 </Modal>
-
-<style>
-  .picker {
-    width: 100%;
-    min-width: 0;
-  }
-  header,
-  footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  h2 {
-    margin: 0;
-    font-size: 1.1rem;
-  }
-  .tools {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 14px 0;
-  }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  nav button {
-    text-align: left;
-    padding: 8px 12px;
-  }
-  nav [aria-pressed='true'] {
-    background: var(--accent-surface);
-  }
-  .icons {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-    gap: 8px;
-    max-height: 45dvh;
-    min-height: 120px;
-    align-content: start;
-    padding: 4px;
-    overflow: auto;
-  }
-  .icons button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    min-height: 80px;
-    min-width: 0;
-    padding: 12px 6px;
-  }
-  .icons [aria-selected='true'] {
-    border-color: var(--accent);
-    background: var(--accent-surface);
-  }
-  .icons span {
-    font-size: 0.72rem;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .tools label {
-    margin: 0;
-  }
-  .empty {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
-  footer {
-    justify-content: flex-end;
-    margin-top: 14px;
-  }
-  @media (max-width: 560px) {
-    .picker {
-      min-width: 0;
-    }
-    .tools {
-      grid-template-columns: 1fr;
-    }
-    nav {
-      flex-wrap: wrap;
-    }
-  }
-</style>

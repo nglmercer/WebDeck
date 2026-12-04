@@ -726,3 +726,273 @@ progress {
     grid-template-columns: 105px minmax(0, 1fr);
   }
 }
+
+/* Editor picker surfaces. */
+.guide-action-picker {
+  @apply flex min-h-0 flex-col gap-[10px];
+}
+
+.guide-action-picker header,
+.guide-action-picker footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-action-picker h2 {
+  @apply m-0;
+}
+
+.guide-action-picker .filters {
+  @apply grid gap-2;
+  grid-template-columns: minmax(0, 1fr) 150px;
+}
+
+.guide-action-picker label {
+  @apply m-0;
+}
+
+.guide-action-picker .options {
+  @apply grid gap-[5px] overflow-auto p-1;
+  max-height: 48dvh;
+}
+
+.guide-action-picker .option {
+  @apply flex items-center gap-[14px] p-3 text-left;
+}
+
+.guide-action-picker .option span {
+  @apply min-w-0;
+}
+
+.guide-action-picker strong {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.guide-action-picker small {
+  @apply mt-1 block text-[length:0.75rem] [color:var(--text-muted)];
+  line-height: 1.4;
+}
+
+.guide-action-picker .option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+
+.guide-action-picker footer {
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.icon-picker {
+  @apply w-full min-w-0;
+}
+
+.icon-picker header,
+.icon-picker footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.icon-picker h2 {
+  @apply m-0 text-[length:1.1rem];
+}
+
+.icon-picker .tools {
+  @apply my-[14px] grid gap-3;
+  grid-template-columns: 1fr;
+}
+
+.icon-picker nav {
+  @apply flex flex-wrap gap-1;
+}
+
+.icon-picker nav button {
+  @apply px-3 py-2 text-left;
+}
+
+.icon-picker nav [aria-pressed='true'] {
+  background: var(--accent-surface);
+}
+
+.icon-picker .icons {
+  @apply grid content-start gap-2 overflow-auto p-1;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  max-height: 45dvh;
+  min-height: 120px;
+}
+
+.icon-picker .icons button {
+  @apply flex min-h-20 min-w-0 flex-col items-center gap-[5px] px-[6px] py-3;
+}
+
+.icon-picker .icons [aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+
+.icon-picker .icons span {
+  @apply max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[length:0.72rem];
+}
+
+.icon-picker .tools label {
+  @apply m-0;
+}
+
+.icon-picker .empty {
+  @apply text-center;
+  grid-column: 1 / -1;
+}
+
+.icon-picker footer {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.picker-fields {
+  @apply grid min-w-0 gap-[10px];
+}
+
+.picker-fields h3 {
+  @apply m-0 text-[length:0.8rem] font-medium [color:var(--text-muted)];
+}
+
+.picker-fields .empty-selection,
+.picker-fields .help,
+.picker-fields .no-results,
+.picker-fields .advanced > p {
+  margin: 0;
+}
+
+.picker-fields .selection {
+  @apply m-0 grid max-w-none gap-[6px] rounded-none bg-transparent;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.picker-fields .selection-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.picker-fields .chips {
+  @apply flex min-h-8 flex-wrap items-center gap-[6px];
+}
+
+.picker-fields .chip {
+  @apply inline-flex min-h-8 items-center gap-[10px] rounded-[6px] bg-[var(--canvas)] px-[10px] py-1 text-[length:0.85rem];
+}
+
+.picker-fields .chip span,
+.picker-fields .plus {
+  color: var(--text-muted);
+}
+
+.picker-fields .empty-selection {
+  @apply flex min-h-8 items-center text-[length:0.82rem] [color:var(--text-muted)];
+}
+
+.picker-fields .clear {
+  @apply bg-transparent p-0 text-[length:0.72rem] [color:var(--text-muted)];
+  min-height: 24px;
+  border: 0;
+}
+
+.picker-fields .clear:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.picker-fields fieldset {
+  @apply m-0 min-w-0 p-0;
+  border: 0;
+}
+
+.picker-fields legend {
+  @apply mb-[6px] text-[length:0.8rem] [color:var(--text-muted)];
+}
+
+.picker-fields .modifier-buttons {
+  @apply grid gap-[6px];
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.picker-fields .modifier-buttons button {
+  @apply p-[7px] text-[length:0.85rem];
+  min-height: 40px;
+}
+
+.picker-fields [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+
+.picker-fields .advanced {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-[6px];
+}
+
+.picker-fields .advanced p,
+.picker-fields .help,
+.picker-fields .no-results {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.picker-fields .filters {
+  @apply grid gap-2;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 0.85fr);
+}
+
+.picker-fields .search {
+  @apply m-0;
+}
+
+.picker-fields .search input {
+  @apply min-h-11 rounded-[var(--radius-control)] text-[length:0.8rem];
+}
+
+.picker-fields .key-grid {
+  @apply grid gap-[6px] overflow-auto p-[2px];
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  max-height: min(30dvh, 208px);
+  overscroll-behavior: contain;
+}
+
+.picker-fields .key-grid button {
+  @apply grid min-h-11 min-w-0 place-items-center p-1 text-[length:0.8rem];
+}
+
+.picker-fields .key-grid button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+@media (max-width: 480px) {
+  .guide-action-picker .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .icon-picker {
+    min-width: 0;
+  }
+
+  .icon-picker .tools {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-picker nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .picker-fields .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
