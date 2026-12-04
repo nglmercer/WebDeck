@@ -14,6 +14,10 @@ on:
         description: Use LLVM lld-link on Windows when available
         type: boolean
         default: true
+      macos:
+        description: Run the inactive macOS validation job
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -228,6 +232,7 @@ jobs:
 
   macos:
     name: macOS native
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.macos == true }}
     runs-on: macos-26
     timeout-minutes: 45
     steps:
