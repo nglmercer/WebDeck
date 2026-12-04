@@ -201,6 +201,23 @@ async fn start(
     if let Err(error) = network.apply(app.clone(), saved_network).await {
         eprintln!("Phone access: {error}. Open local Settings → Connection to fix it.");
     }
+    let (server_ready_sender, server_ready) = tokio::sync::oneshot::channel();
+    let signal = shutdown.clone();
+    let router_app = app.clone();
+    let server = tokio::spawn(async move {
+        axum::serve(
+            listener,
+            router(router_app).into_make_service_with_connect_info::<SocketAddr>(),
+        )
+        .with_graceful_shutdown(async move {
+            let _ = server_ready_sender.send(());
+            tokio::select! {_=tokio::signal::ctrl_c()=>{},_=signal.notified()=>{}}
+        })
+        .await
+    });
+    if tray_sender.is_some() && server_ready.await.is_err() {
+        return Err(webdeck::domain::Error::execution());
+    }
     if !args.no_tray {
         let notify = shutdown.clone();
         let phone_network = network.clone();
@@ -231,16 +248,10 @@ async fn start(
             });
         }
     }
-    let signal = shutdown.clone();
-    axum::serve(
-        listener,
-        router(app).into_make_service_with_connect_info::<SocketAddr>(),
-    )
-    .with_graceful_shutdown(async move {
-        tokio::select! {_=tokio::signal::ctrl_c()=>{},_=signal.notified()=>{}}
-    })
-    .await
-    .map_err(|_| webdeck::domain::Error::execution())?;
+    server
+        .await
+        .map_err(|_| webdeck::domain::Error::execution())?
+        .map_err(|_| webdeck::domain::Error::execution())?;
     network.stop().await;
     executor.drain().await;
     Ok(())
