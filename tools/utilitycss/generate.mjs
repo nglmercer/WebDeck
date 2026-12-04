@@ -32,6 +32,7 @@ try {
     'frontend/src/features/deck/ButtonContent.svelte',
     'frontend/src/features/editor/EditorToolbar.svelte',
     'frontend/src/features/pairing/PairingApprovals.svelte',
+    'frontend/src/features/pairing/PairingView.svelte',
     'frontend/src/components/NumberField.svelte',
     'frontend/src/components/SwitchField.svelte',
     'frontend/src/features/settings',

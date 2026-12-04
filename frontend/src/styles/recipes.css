@@ -22,6 +22,7 @@
 
 .ui-action-row > button {
   @apply flex-1;
+  min-height: 44px;
 }
 
 .ui-tab-list {
@@ -77,7 +78,7 @@
 }
 
 .ui-requests-trigger {
-  @apply fixed bottom-[88px] right-4 z-[23] flex items-center gap-[10px] bg-[var(--surface)] shadow-[var(--shadow-dialog)];
+  @apply fixed bottom-[88px] right-4 z-[23] flex min-h-11 items-center gap-[10px] bg-[var(--surface)] shadow-[var(--shadow-dialog)];
 }
 
 .ui-requests-trigger > span {
@@ -377,5 +378,215 @@ progress {
 
   .deck-cell:has(.folder-navigation) > .buttontext {
     padding-right: 45px;
+  }
+}
+
+/* Pairing and approval flows. */
+.pairing-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.pairing {
+  max-width: 480px;
+  margin: 6vh auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.pair-icon {
+  @apply grid place-items-center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-surface);
+  font-size: 28px;
+}
+
+.pairing p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pairing h1 {
+  margin-top: 20px;
+}
+
+.pairing form button {
+  @apply w-full;
+  margin-top: 12px;
+}
+
+.pairing .waiting {
+  @apply text-center;
+  background: var(--canvas);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.pairing .pair-code {
+  font-size: 36px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pairing details {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.pairing summary {
+  cursor: pointer;
+}
+
+.pairing .pair-error {
+  color: var(--danger);
+}
+
+.steps {
+  @apply flex items-center justify-between gap-3;
+  list-style: none;
+  padding: 16px 0 24px;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.steps li {
+  @apply flex items-center gap-2 text-[length:0.85rem] [color:var(--text-muted)];
+}
+
+.steps li span {
+  @apply grid place-items-center rounded-full;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+}
+
+.steps .active {
+  color: var(--text);
+}
+
+.steps .active span {
+  background: var(--accent);
+  color: var(--accent-text, white);
+}
+
+.connection-layout {
+  @apply grid min-w-0;
+}
+
+.connection-layout.with-invitation {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 32px;
+  padding-top: 12px;
+}
+
+.with-invitation .approvals {
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 32px;
+}
+
+.approvals {
+  @apply m-0 min-w-0 max-w-none bg-transparent p-0;
+  border: 0;
+}
+
+.approvals {
+  @apply flex flex-col gap-4;
+}
+
+.approvals article {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+.approvals article > h3 {
+  @apply m-0 text-[length:1rem];
+}
+
+.approvals .who {
+  @apply flex items-center gap-3;
+}
+
+.approvals .who > div {
+  @apply min-w-0;
+  flex: 1;
+}
+
+.approvals .who label {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.approvals .who input {
+  @apply w-full;
+  margin-top: 4px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.approvals .who code {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.approvals .compare {
+  @apply m-0;
+}
+
+.approvals .code {
+  @apply text-center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  border-radius: 8px;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+}
+
+.approvals .expiry {
+  @apply flex items-center justify-center gap-[6px];
+  margin: -8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.approvals .empty {
+  @apply flex flex-col items-center justify-center gap-3 text-center;
+  min-height: 250px;
+}
+
+.approvals .empty h3 {
+  @apply m-0;
+}
+
+.approvals .empty p {
+  @apply m-0;
+}
+
+@media (max-width: 680px) {
+  .connection-layout.with-invitation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .with-invitation .approvals {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .steps {
+    @apply gap-2;
+  }
+
+  .steps li {
+    @apply flex-col gap-[6px] text-[length:0.75rem];
   }
 }
