@@ -399,6 +399,10 @@ pub fn extract_static_candidates(content: &str, mode: StaticExtractionMode) -> V
     candidates
 }
 
+fn normalize_line_endings(content: String) -> String {
+    content.replace("\r\n", "\n").replace('\r', "\n")
+}
+
 /// Compiles all discovered source files into one deterministic utility stylesheet.
 ///
 /// Diagnostics at `error` severity make the build fail because they mean an
@@ -436,12 +440,14 @@ pub fn compile_inputs_with_stylesheets(
         .map(|path| {
             fs::read_to_string(path)
                 .map_err(|io| error(format!("cannot read {}: {io}", path.display())))
+                .map(normalize_line_endings)
         })
         .transpose()?;
     let mut post_contents = Vec::new();
     for path in post_stylesheets {
         let content = fs::read_to_string(path)
-            .map_err(|io| error(format!("cannot read {}: {io}", path.display())))?;
+            .map_err(|io| error(format!("cannot read {}: {io}", path.display())))
+            .map(normalize_line_endings)?;
         post_contents.push((path, content));
     }
     let recipe_classes = stylesheet_content
@@ -561,6 +567,26 @@ mod tests {
         assert!(recipe < utility);
         assert!(utility < base);
         assert!(base < settings);
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn authored_stylesheet_line_endings_are_deterministic() {
+        let root =
+            std::env::temp_dir().join(format!("webdeck-utilitycss-crlf-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let source = root.join("View.svelte");
+        let pre = root.join("pre.css");
+        let post = root.join("post.css");
+        fs::write(&source, r#"<div class="flex"></div>"#).unwrap();
+        fs::write(&pre, ".recipe {\r\n  display: grid;\r\n}\r\n").unwrap();
+        fs::write(&post, "button {\r\n  cursor: pointer;\r\n}\r\n").unwrap();
+
+        let build =
+            compile_inputs_with_stylesheets(std::slice::from_ref(&source), Some(&pre), &[post])
+                .unwrap();
+
+        assert!(!build.css.contains('\r'));
         fs::remove_dir_all(root).unwrap();
     }
 
