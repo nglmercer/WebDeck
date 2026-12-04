@@ -31,6 +31,16 @@ describe('canonical keyboard chords', () => {
   it('separates catalog validation from host mapping and permission state', () => {
     expect(platformSupport('f13')).toBe('unknown');
     expect(platformSupport('f13', 'windows')).toBe('supported');
+    expect(platformSupport('f13', 'macos')).toBe('supported');
+    expect(platformSupport('f24', 'macos')).toBe('unsupported');
+    expect(
+      validatePickerChordForHost(['f24'], false, {
+        catalog_version: 1,
+        platform: 'macos',
+        availability: 'desktop_access_unverified',
+        fn_status: 'unsupported',
+      }),
+    ).toBe('keyboard.keyUnavailable');
     expect(hostStatusMessage()).toBe('keyboard.hostUnknown');
     expect(keyStatusMessage('f24')).toBe('keyboard.hostUnknown');
     expect(keyUnavailable('f24')).toBe(false);

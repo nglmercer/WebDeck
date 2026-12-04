@@ -12,7 +12,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -24,7 +25,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -36,7 +38,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -52,7 +55,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -64,7 +68,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -76,7 +81,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -88,7 +94,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -100,7 +107,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -112,7 +120,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -124,7 +133,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -136,7 +146,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -148,7 +159,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -160,7 +172,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -172,7 +185,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -184,7 +198,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -196,7 +211,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -208,7 +224,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -220,7 +237,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -232,7 +250,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -244,7 +263,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -256,7 +276,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -268,7 +289,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -280,7 +302,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -292,7 +315,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -304,7 +328,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -316,7 +341,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -328,7 +354,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -340,7 +367,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -352,7 +380,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -364,7 +393,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -376,7 +406,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -388,7 +419,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -400,7 +432,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -412,7 +445,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -424,7 +458,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -436,7 +471,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -448,7 +484,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -460,7 +497,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -472,7 +510,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -484,7 +523,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -496,7 +536,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -508,7 +549,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -520,7 +562,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -532,7 +575,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -544,7 +588,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -556,7 +601,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -568,7 +614,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -580,7 +627,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -592,7 +640,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -604,7 +653,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -616,7 +666,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -628,7 +679,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -640,7 +692,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -652,7 +705,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -664,7 +718,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -676,7 +731,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -688,7 +744,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -700,7 +757,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -712,7 +770,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -724,7 +783,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -736,7 +796,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -748,7 +809,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -760,7 +822,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -772,7 +835,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -784,7 +848,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -796,7 +861,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -808,7 +874,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -820,7 +887,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -832,7 +900,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -844,7 +913,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -856,7 +926,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -868,7 +939,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -882,7 +954,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -896,7 +969,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -908,7 +982,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -922,7 +997,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -934,7 +1010,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -948,7 +1025,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -962,7 +1040,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -974,7 +1053,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -986,7 +1066,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1000,7 +1081,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1014,7 +1096,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1028,7 +1111,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1042,7 +1126,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1056,7 +1141,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1070,7 +1156,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1082,7 +1169,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1094,7 +1182,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1106,7 +1195,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1118,7 +1208,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1130,7 +1221,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1142,7 +1234,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1154,7 +1247,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1166,7 +1260,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1178,7 +1273,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1190,7 +1286,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1202,7 +1299,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1214,7 +1312,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1226,7 +1325,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1238,7 +1338,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1250,7 +1351,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1262,7 +1364,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1274,7 +1377,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1286,7 +1390,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1298,7 +1403,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1310,7 +1416,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1322,7 +1429,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1334,7 +1442,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1346,7 +1455,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1358,7 +1468,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1370,7 +1481,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1382,7 +1494,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1394,7 +1507,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1406,7 +1520,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1418,7 +1533,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "unsupported"
       }
     },
     {
@@ -1430,7 +1546,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1442,7 +1559,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1454,7 +1572,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1466,7 +1585,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1478,7 +1598,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1490,7 +1611,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1502,7 +1624,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1514,7 +1637,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1526,7 +1650,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1538,7 +1663,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1550,7 +1676,8 @@
       "platformSupport": {
         "windows": "supported",
         "linux_x11": "supported",
-        "linux_wayland": "supported_if_portal_approved"
+        "linux_wayland": "supported_if_portal_approved",
+        "macos": "supported"
       }
     },
     {
@@ -1562,7 +1689,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1574,7 +1702,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1586,7 +1715,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1598,7 +1728,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1610,7 +1741,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1622,7 +1754,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     },
     {
@@ -1634,7 +1767,8 @@
       "platformSupport": {
         "windows": "unsupported",
         "linux_x11": "unsupported",
-        "linux_wayland": "unsupported"
+        "linux_wayland": "unsupported",
+        "macos": "unsupported"
       }
     }
   ]

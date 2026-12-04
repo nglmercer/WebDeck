@@ -54,7 +54,7 @@ pub(super) fn screensaver_settings(_deadline: Instant) -> Result<Value> {
     #[cfg(target_os = "linux")]
     return run_at(_deadline, "systemsettings", &["kcm_screenlocker"]);
     #[cfg(target_os = "macos")]
-    return run_at(_deadline, "open", &["-b", "com.apple.ScreenSaver.Engine"]);
+    return run_at(_deadline, "open", &["-b", "com.apple.systempreferences"]);
     #[allow(unreachable_code)]
     Err(unsupported())
 }

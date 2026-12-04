@@ -3569,6 +3569,7 @@
             "windows",
             "linux_x11",
             "linux_wayland",
+            "macos",
             "unsupported"
           ]
         },

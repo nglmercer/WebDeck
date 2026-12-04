@@ -108,6 +108,22 @@ mod tests {
         }
     }
     #[test]
+    fn macos_support_matches_the_desktop_backend() {
+        for key in ["ctrl", "meta", "a", "enter", "f20", "capslock", "numpad0"] {
+            assert_eq!(platform_support(key, "macos"), "supported");
+        }
+        for key in [
+            "insert",
+            "numlock",
+            "scrolllock",
+            "printscreen",
+            "pause",
+            "f21",
+        ] {
+            assert_eq!(platform_support(key, "macos"), "unsupported");
+        }
+    }
+    #[test]
     fn catalog_is_unambiguous() {
         let mut aliases = HashSet::new();
         for entry in catalog() {
