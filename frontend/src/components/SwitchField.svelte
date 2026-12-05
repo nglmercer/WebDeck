@@ -24,7 +24,7 @@
   const DESCRIPTION_CLASSES =
     'mt-1 block text-[length:0.75rem] leading-[1.4] text-[var(--text-muted)]';
   const INPUT_CLASSES =
-    "relative m-0 h-11 min-h-11 w-11 min-w-11 cursor-inherit appearance-none rounded-lg border-0 bg-transparent p-0 [flex:0_0_44px] before:absolute before:left-[3px] before:top-[11px] before:box-border before:h-[22px] before:w-[38px] before:rounded-[20px] before:border before:border-solid before:content-[''] after:absolute after:left-[7px] after:top-[15px] after:h-[14px] after:w-[14px] after:rounded-full after:transition-transform after:duration-150 after:content-[''] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:2px] motion-reduce:after:transition-none";
+    "relative m-0 h-11 min-h-11 w-11 min-w-11 cursor-inherit appearance-none rounded-lg border-0 bg-transparent p-0 flex-[0_0_44px] before:absolute before:left-[3px] before:top-[11px] before:box-border before:h-[22px] before:w-[38px] before:rounded-[20px] before:border before:border-solid before:content-[''] after:absolute after:left-[7px] after:top-[15px] after:h-[14px] after:w-[14px] after:rounded-full after:transition-transform after:duration-150 after:content-[''] focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:2px] motion-reduce:after:transition-none";
   const UNCHECKED_CLASSES =
     'before:border-[var(--border)] before:bg-[var(--canvas)] after:bg-[var(--text-muted)]';
   const CHECKED_CLASSES =

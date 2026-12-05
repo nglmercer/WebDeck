@@ -142,7 +142,7 @@
                   />{/if}
               </div>
               {#if appearance.show_labels !== false}<span
-                  class="mt-1.5 block [overflow-wrap:anywhere] text-[length:0.65rem] leading-[1.4] text-[var(--text-muted)]"
+                  class="mt-1.5 block wrap-anywhere text-[length:0.65rem] leading-[1.4] text-[var(--text-muted)]"
                   >{button.label}</span
                 >{/if}
             </div>

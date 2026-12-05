@@ -188,7 +188,7 @@
     'm-0 min-w-0 max-w-none border border-solid border-[var(--border-subtle)] p-5 max-[600px]:p-4';
   const DEVICE_TITLE_CLASSES = 'm-0 text-[length:0.95rem] font-semibold';
   const DEVICE_COUNT_CLASSES = 'text-[length:0.75rem] text-[var(--text-muted)]';
-  const DEVICE_NAME_CLASSES = 'flex-1 [overflow-wrap:anywhere] text-[length:0.85rem]';
+  const DEVICE_NAME_CLASSES = 'flex-1 wrap-anywhere text-[length:0.85rem]';
 </script>
 
 <section id="settings-devices" class={DEVICE_PANEL_CLASSES}>
@@ -244,7 +244,7 @@
     </Modal>
   {/if}
   {#each shownDevices as device}<article
-      class="device-card m-0 rounded-none border-0 border-t-1 border-solid border-[var(--border-subtle)] px-0 py-3.5"
+      class="device-card m-0 rounded-none border-0 border-t border-solid border-[var(--border-subtle)] px-0 py-3.5"
     >
       <div class="device-identity">
         <div class="device-title flex flex-wrap items-center gap-2.5">
@@ -324,8 +324,7 @@
         onclick={() => attempt(addDevice)}>{t('pairing.approveDevice')}</button
       >
       {#if grant}<p>{t('devices.copyTokenHelp')}</p>
-        <code
-          class="token block [overflow-wrap:anywhere] bg-[var(--canvas)] p-3 text-[length:0.85rem]"
+        <code class="token block wrap-anywhere bg-[var(--canvas)] p-3 text-[length:0.85rem]"
           >{grant.token}</code
         ><button onclick={() => attempt(copyToken)}>{t('devices.copyToken')}</button><button
           onclick={() => (grant = null)}>{t('devices.hideToken')}</button

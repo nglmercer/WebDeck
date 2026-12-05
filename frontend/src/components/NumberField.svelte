@@ -35,7 +35,7 @@
   const CONTROL_INPUT_CLASSES =
     'min-w-0 rounded-none border-0 px-0.5 py-2 text-center [appearance:textfield] [-moz-appearance:textfield] focus-visible:[outline-offset:-3px]';
   const CONTROL_BUTTON_CLASSES =
-    'min-h-11 min-w-9 [flex:0_0_36px] rounded-none border-0 bg-transparent p-2 hover:bg-[var(--surface-hover)] focus-visible:[outline-offset:-3px]';
+    'min-h-11 min-w-9 flex-[0_0_36px] rounded-none border-0 bg-transparent p-2 hover:bg-[var(--surface-hover)] focus-visible:[outline-offset:-3px]';
   const ERROR_CLASSES = 'm-0 text-[length:0.85rem] text-[var(--error-text)]';
 </script>
 

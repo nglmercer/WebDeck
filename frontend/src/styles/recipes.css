@@ -161,7 +161,7 @@
 }
 
 .deck-button > span:not(.button-icon) {
-  @apply max-w-full text-center text-[length:0.9rem] [overflow-wrap:anywhere];
+  @apply max-w-full text-center text-[length:0.9rem] wrap-anywhere;
 }
 
 .deck-button small {
@@ -193,7 +193,7 @@
 }
 
 .metric-value {
-  @apply max-w-full font-medium [overflow-wrap:anywhere];
+  @apply max-w-full font-medium wrap-anywhere;
   font-size: clamp(0.75rem, 3vw, 1.7rem);
   font-variant-numeric: tabular-nums;
 }
@@ -281,7 +281,7 @@ progress {
 }
 
 .master-layout .buttontext {
-  @apply mt-[6px] block text-center leading-[1.2] [overflow-wrap:anywhere];
+  @apply mt-[6px] block text-center leading-[1.2] wrap-anywhere;
   color: #b3b3b3;
   font-size: max(12px, calc(12px / var(--deck-scale, 1)));
   overflow: hidden;

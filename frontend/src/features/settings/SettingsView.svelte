@@ -83,9 +83,9 @@
   ] as const;
 
   const SHELL_CLASSES =
-    '[margin-left:auto] [margin-right:auto] mb-10 mt-3 min-w-0 max-w-[1280px] max-[800px]:mb-6 max-[800px]:mt-0';
+    'ml-auto mr-auto mb-10 mt-3 min-w-0 max-w-[1280px] max-[800px]:mb-6 max-[800px]:mt-0';
   const HEADER_CLASSES =
-    'sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2.5 border-0 border-b-1 border-solid border-[var(--border-subtle)] bg-[var(--canvas)] pb-5 pt-2 max-[800px]:gap-x-3 max-[800px]:gap-y-2 max-[800px]:pb-3';
+    'sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2.5 border-0 border-b border-solid border-[var(--border-subtle)] bg-[var(--canvas)] pb-5 pt-2 max-[800px]:gap-x-3 max-[800px]:gap-y-2 max-[800px]:pb-3';
   const HEADING_CLASSES =
     'flex min-w-0 items-center gap-6 max-[800px]:flex-wrap max-[800px]:gap-x-4 max-[800px]:gap-y-1 max-[480px]:block';
   const TITLE_CLASSES =

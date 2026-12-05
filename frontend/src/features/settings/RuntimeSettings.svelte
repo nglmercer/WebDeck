@@ -82,7 +82,7 @@
       {#if status.plugins.length}
         <ul class="plugin-list my-4 list-none p-0">
           {#each status.plugins as plugin}<li
-              class="flex flex-wrap items-center gap-3 [overflow-wrap:anywhere] border-0 border-t-1 border-solid border-[var(--border-subtle)] py-4"
+              class="flex flex-wrap items-center gap-3 wrap-anywhere border-0 border-t border-solid border-[var(--border-subtle)] py-4"
             >
               <span class="min-w-[180px] flex-1"
                 ><strong>{plugin.id}</strong><small class="mt-1 block text-[var(--text-muted)]"

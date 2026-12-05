@@ -89,8 +89,8 @@
 
   const HEADING_TITLE_CLASSES = 'm-0 text-[length:0.95rem] font-semibold';
   const REFRESH_BUTTON_CLASSES = 'flex items-center justify-center border-0 bg-transparent p-2.5';
-  const QR_IMAGE_CLASSES = '[margin-left:auto] [margin-right:auto] my-4 block h-auto max-w-full';
-  const QR_LINK_CLASSES = '[overflow-wrap:anywhere] text-[length:0.8rem]';
+  const QR_IMAGE_CLASSES = 'ml-auto mr-auto my-4 block h-auto max-w-full';
+  const QR_LINK_CLASSES = 'wrap-anywhere text-[length:0.8rem]';
 </script>
 
 <section
@@ -151,7 +151,7 @@
     </fieldset>
     <p class="apply-help mb-4 mt-3 text-[length:0.75rem]">{t('connections.networkApplyNote')}</p>
     <div
-      class="network-footer flex flex-wrap items-center justify-between gap-2 border-0 border-t-1 border-solid border-[var(--border-subtle)] pt-3.5"
+      class="network-footer flex flex-wrap items-center justify-between gap-2 border-0 border-t border-solid border-[var(--border-subtle)] pt-3.5"
     >
       <span role="status"
         ><StatusBadge
