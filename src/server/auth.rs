@@ -40,37 +40,115 @@ pub(super) fn token(h: &HeaderMap) -> Result<Option<String>> {
         }
     }
 }
-pub(super) fn authority(h: &HeaderMap, local: bool, port: u16) -> Result<()> {
+const FORWARDED_FOR: &str = "x-webdeck-forwarded-for";
+const FORWARDED_HOST: &str = "x-webdeck-forwarded-host";
+
+fn normalize_ip(ip: IpAddr) -> IpAddr {
+    match ip {
+        IpAddr::V6(address) => address.to_ipv4_mapped().map_or(ip, IpAddr::V4),
+        IpAddr::V4(_) => ip,
+    }
+}
+
+pub(super) fn forwarded_ip(h: &HeaderMap, peer: IpAddr) -> Result<IpAddr> {
+    if !peer.is_loopback() {
+        return Ok(peer);
+    }
+    let Some(value) = h.get(FORWARDED_FOR) else {
+        return Ok(peer);
+    };
+    let value = value.to_str().map_err(|_| Error::invalid())?.trim();
+    if value.is_empty() || value.contains(',') {
+        return Err(Error::new(ErrorCode::Forbidden, "Invalid forwarded peer"));
+    }
+    let ip = value
+        .parse::<IpAddr>()
+        .map_err(|_| Error::new(ErrorCode::Forbidden, "Invalid forwarded peer"))?;
+    Ok(normalize_ip(ip))
+}
+
+fn parse_authority(value: &str) -> Result<reqwest::Url> {
+    reqwest::Url::parse(&format!("http://{value}")).map_err(|_| Error::invalid())
+}
+
+fn clean_authority(url: &reqwest::Url) -> bool {
+    url.username().is_empty()
+        && url.password().is_none()
+        && url.path() == "/"
+        && url.query().is_none()
+        && url.fragment().is_none()
+}
+
+pub(super) fn authority(
+    h: &HeaderMap,
+    peer: IpAddr,
+    port: u16,
+    method: &axum::http::Method,
+) -> Result<()> {
     let host = h
         .get("host")
         .and_then(|h| h.to_str().ok())
         .ok_or_else(|| Error::new(ErrorCode::Forbidden, "Invalid host"))?;
-    let parsed = reqwest::Url::parse(&format!("http://{host}")).map_err(|_| Error::invalid())?;
+    let parsed = parse_authority(host)?;
     let host_name = parsed.host_str().unwrap_or("").trim_matches(['[', ']']);
     let valid = host_name
         .parse::<IpAddr>()
-        .is_ok_and(|a| !local || a.is_loopback())
-        || (host_name == "localhost" && local);
-    if parsed.port_or_known_default() != Some(port)
-        || parsed.query().is_some()
-        || parsed.fragment().is_some()
-    {
+        .is_ok_and(|a| !peer.is_loopback() || a.is_loopback())
+        || (host_name == "localhost" && peer.is_loopback());
+    if parsed.port_or_known_default() != Some(port) || !clean_authority(&parsed) {
         return Err(Error::new(ErrorCode::Forbidden, "Invalid server authority"));
     }
-    if !valid
-        || !parsed.username().is_empty()
-        || parsed.password().is_some()
-        || parsed.path() != "/"
-    {
+    if !valid {
         return Err(Error::new(
             ErrorCode::Forbidden,
             "Host is not an approved local address",
         ));
     }
+    if peer.is_loopback() && h.contains_key(FORWARDED_FOR) {
+        forwarded_ip(h, peer)?;
+        let forwarded_host = h
+            .get(FORWARDED_HOST)
+            .and_then(|h| h.to_str().ok())
+            .ok_or_else(|| Error::new(ErrorCode::Forbidden, "Invalid forwarded authority"))?;
+        let forwarded = parse_authority(forwarded_host)?;
+        let forwarded_name = forwarded.host_str().unwrap_or("");
+        let valid_forwarded_host =
+            forwarded_name.parse::<IpAddr>().is_ok() || forwarded_name == "localhost";
+        if !valid_forwarded_host || !clean_authority(&forwarded) {
+            return Err(Error::new(
+                ErrorCode::Forbidden,
+                "Invalid forwarded authority",
+            ));
+        }
+        if let Some(origin) = h.get("origin") {
+            let origin = origin.to_str().map_err(|_| Error::invalid())?;
+            let origin = reqwest::Url::parse(origin).map_err(|_| Error::invalid())?;
+            if !matches!(origin.scheme(), "http" | "https")
+                || !clean_authority(&origin)
+                || origin.host_str() != forwarded.host_str()
+                || origin.port_or_known_default() != forwarded.port_or_known_default()
+            {
+                return Err(Error::new(
+                    ErrorCode::Forbidden,
+                    "Cross-origin request denied",
+                ));
+            }
+        } else if !matches!(
+            *method,
+            axum::http::Method::GET | axum::http::Method::HEAD | axum::http::Method::OPTIONS
+        ) {
+            return Err(Error::new(
+                ErrorCode::Forbidden,
+                "Forwarded origin required",
+            ));
+        }
+        return Ok(());
+    }
     if let Some(origin) = h.get("origin") {
         let o = origin.to_str().map_err(|_| Error::invalid())?;
         let o = reqwest::Url::parse(o).map_err(|_| Error::invalid())?;
         if !matches!(o.scheme(), "http" | "https")
+            || !clean_authority(&o)
             || o.host_str() != parsed.host_str()
             || o.port_or_known_default() != parsed.port_or_known_default()
         {
@@ -82,6 +160,7 @@ pub(super) fn authority(h: &HeaderMap, local: bool, port: u16) -> Result<()> {
     }
     Ok(())
 }
+
 pub(super) fn network_allowed(ip: IpAddr, networks: &[String]) -> bool {
     if ip.is_loopback() || networks.is_empty() {
         return true;
@@ -172,7 +251,8 @@ pub(super) async fn guard(State(a): State<App>, mut r: Request, next: Next) -> R
             .get::<ConnectInfo<SocketAddr>>()
             .ok_or_else(|| Error::new(ErrorCode::Forbidden, "Peer identity unavailable"))?
             .0;
-        authority(r.headers(), peer.ip().is_loopback(), a.port)?;
+        let client_ip = forwarded_ip(r.headers(), peer.ip())?;
+        authority(r.headers(), peer.ip(), a.port, r.method())?;
         let api = r.uri().path().starts_with("/api/v2/");
         let pairing = r.method() == axum::http::Method::POST
             && matches!(
@@ -183,7 +263,7 @@ pub(super) async fn guard(State(a): State<App>, mut r: Request, next: Next) -> R
             || (r.uri().path().starts_with("/socket.io")
                 && r.headers().contains_key("authorization"));
         let credential = if required { token(r.headers())? } else { None };
-        let identity = policy_identity(&a, peer.ip(), credential, required).await?;
+        let identity = policy_identity(&a, client_ip, credential, required).await?;
         if api && !pairing {
             r.extensions_mut()
                 .insert(identity.ok_or_else(Error::execution)?);
@@ -204,7 +284,86 @@ pub(super) async fn guard(State(a): State<App>, mut r: Request, next: Next) -> R
 
 #[cfg(test)]
 mod tests {
-    use super::network_allowed;
+    use super::{authority, forwarded_ip, network_allowed};
+    use axum::http::{HeaderMap, Method};
+    use std::net::IpAddr;
+
+    fn headers(entries: &[(&'static str, &'static str)]) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        for (name, value) in entries {
+            headers.insert(*name, value.parse().unwrap());
+        }
+        headers
+    }
+
+    fn proxied_headers(origin: Option<&'static str>, forwarded_for: &'static str) -> HeaderMap {
+        let mut entries = vec![
+            ("host", "127.0.0.1:5000"),
+            ("x-webdeck-forwarded-for", forwarded_for),
+            ("x-webdeck-forwarded-host", "127.0.0.1:5173"),
+        ];
+        if let Some(origin) = origin {
+            entries.push(("origin", origin));
+        }
+        headers(&entries)
+    }
+
+    #[test]
+    fn proxied_loopback_client_keeps_loopback_identity_and_authority() {
+        let headers = proxied_headers(Some("http://127.0.0.1:5173"), "127.0.0.1");
+        let peer: IpAddr = "127.0.0.1".parse().unwrap();
+        assert!(authority(&headers, peer, 5000, &Method::POST).is_ok());
+        assert_eq!(forwarded_ip(&headers, peer).unwrap(), peer);
+    }
+
+    #[test]
+    fn proxied_lan_client_preserves_real_identity() {
+        let headers = proxied_headers(Some("http://192.168.1.10:5173"), "192.168.1.20");
+        let peer: IpAddr = "127.0.0.1".parse().unwrap();
+        assert!(authority(&headers, peer, 5000, &Method::POST).is_err());
+        let mut forwarded = headers.clone();
+        forwarded.insert(
+            "x-webdeck-forwarded-host",
+            "192.168.1.10:5173".parse().unwrap(),
+        );
+        assert!(authority(&forwarded, peer, 5000, &Method::POST).is_ok());
+        assert_eq!(
+            forwarded_ip(&forwarded, peer).unwrap(),
+            "192.168.1.20".parse::<IpAddr>().unwrap()
+        );
+    }
+
+    #[test]
+    fn proxied_mutations_require_matching_browser_origin() {
+        let peer: IpAddr = "127.0.0.1".parse().unwrap();
+        for origin in [
+            None,
+            Some("http://evil.example:5173"),
+            Some("http://127.0.0.1:5174"),
+        ] {
+            let headers = proxied_headers(origin, "127.0.0.1");
+            assert!(authority(&headers, peer, 5000, &Method::POST).is_err());
+        }
+        let get_headers = proxied_headers(None, "127.0.0.1");
+        assert!(authority(&get_headers, peer, 5000, &Method::GET).is_ok());
+    }
+
+    #[test]
+    fn malformed_forwarded_metadata_fails_closed() {
+        let peer: IpAddr = "127.0.0.1".parse().unwrap();
+        for forwarded_for in ["127.0.0.1, 192.168.1.20", "", "not-an-ip"] {
+            let headers = proxied_headers(Some("http://127.0.0.1:5173"), forwarded_for);
+            assert!(authority(&headers, peer, 5000, &Method::POST).is_err());
+            assert!(forwarded_ip(&headers, peer).is_err());
+        }
+        let mut headers = proxied_headers(Some("http://127.0.0.1:5173"), "127.0.0.1");
+        headers.insert(
+            "x-webdeck-forwarded-host",
+            "rebinding.example:5173".parse().unwrap(),
+        );
+        assert!(authority(&headers, peer, 5000, &Method::POST).is_err());
+    }
+
     #[test]
     fn malformed_network_prefixes_fail_closed() {
         for (ip, network) in [

@@ -30,7 +30,14 @@ async fn on_connect(app: App, socket: SocketRef, auth: Value) {
         Some(Value::String(t)) => Some(t.clone()),
         Some(_) => Some(String::new()),
     };
-    let identity = match authorize(&app, peer, token.clone()).await {
+    let client_ip = match super::forwarded_ip(&socket.req_parts().headers, peer) {
+        Ok(ip) => ip,
+        Err(_) => {
+            let _ = socket.disconnect();
+            return;
+        }
+    };
+    let identity = match authorize(&app, client_ip, token.clone()).await {
         Ok(identity) => identity,
         Err(_) => {
             let _ = socket.disconnect();
