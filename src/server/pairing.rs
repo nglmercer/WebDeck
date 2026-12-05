@@ -2,14 +2,16 @@ use super::*;
 pub(super) async fn request(
     State(a): State<App>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     Json(value): Json<Value>,
 ) -> Result<Json<PairingChallenge>> {
     domain::validate("PairingRequest", &value)?;
     let r: PairingRequest = serde_json::from_value(value).map_err(|_| Error::invalid())?;
+    let client_ip = forwarded_ip(&headers, peer.ip())?;
     Ok(Json(
         blocking(a.authorization.clone(), move || match r.invitation {
-            Some(invitation) => a.sessions.invited_pairing(&invitation, r.name, peer.ip()),
-            None => a.sessions.request_pairing(r.name, peer.ip()),
+            Some(invitation) => a.sessions.invited_pairing(&invitation, r.name, client_ip),
+            None => a.sessions.request_pairing(r.name, client_ip),
         })
         .await?,
     ))
@@ -17,13 +19,15 @@ pub(super) async fn request(
 pub(super) async fn claim(
     State(a): State<App>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     Json(value): Json<Value>,
 ) -> Result<Json<PairingResult>> {
     domain::validate("PairingClaim", &value)?;
     let r = serde_json::from_value(value).map_err(|_| Error::invalid())?;
+    let client_ip = forwarded_ip(&headers, peer.ip())?;
     Ok(Json(
         blocking(a.authorization.clone(), move || {
-            a.sessions.claim_pairing(r, peer.ip())
+            a.sessions.claim_pairing(r, client_ip)
         })
         .await?,
     ))
