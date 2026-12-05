@@ -111,7 +111,7 @@ pub(super) fn authority(
             .and_then(|h| h.to_str().ok())
             .ok_or_else(|| Error::new(ErrorCode::Forbidden, "Invalid forwarded authority"))?;
         let forwarded = parse_authority(forwarded_host)?;
-        let forwarded_name = forwarded.host_str().unwrap_or("");
+        let forwarded_name = forwarded.host_str().unwrap_or("").trim_matches(['[', ']']);
         let valid_forwarded_host =
             forwarded_name.parse::<IpAddr>().is_ok() || forwarded_name == "localhost";
         if !valid_forwarded_host || !clean_authority(&forwarded) {
@@ -314,6 +314,19 @@ mod tests {
         let peer: IpAddr = "127.0.0.1".parse().unwrap();
         assert!(authority(&headers, peer, 5000, &Method::POST).is_ok());
         assert_eq!(forwarded_ip(&headers, peer).unwrap(), peer);
+    }
+
+    #[test]
+    fn proxied_ipv6_loopback_authority_is_accepted() {
+        let headers = headers(&[
+            ("host", "127.0.0.1:5000"),
+            ("x-webdeck-forwarded-for", "::1"),
+            ("x-webdeck-forwarded-host", "[::1]:5173"),
+            ("origin", "http://[::1]:5173"),
+        ]);
+        let peer: IpAddr = "127.0.0.1".parse().unwrap();
+        assert!(authority(&headers, peer, 5000, &Method::POST).is_ok());
+        assert!(forwarded_ip(&headers, peer).unwrap().is_loopback());
     }
 
     #[test]
