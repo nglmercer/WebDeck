@@ -200,11 +200,11 @@
   const COLUMNS_CLASSES =
     'grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-start gap-5 max-[1100px]:grid-cols-1';
   const UTILITIES_CLASSES =
-    'flex flex-wrap gap-x-5 gap-y-2 border-0 border-t-1 border-solid border-[var(--border-subtle)] pt-3';
+    'flex flex-wrap gap-x-5 gap-y-2 border-0 border-t border-solid border-[var(--border-subtle)] pt-3';
   const UTILITY_BUTTON_CLASSES = `${BUTTON_CLASSES} border-0 bg-transparent px-0 py-2 text-left text-[var(--text-muted)]`;
   const MODAL_HEADING_CLASSES = 'm-0';
   const MODAL_TITLE_CLASSES = 'm-0';
-  const WRAP_CLASSES = '[overflow-wrap:anywhere]';
+  const WRAP_CLASSES = 'wrap-anywhere';
 </script>
 
 <div class={`settings-page connection-page ${PAGE_CLASSES}`}>

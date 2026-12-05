@@ -18,7 +18,7 @@
   const QR_CLASSES = 'flex flex-col items-center gap-4 px-0 py-5 max-[680px]:py-3';
   const QR_HIDDEN_CLASSES = 'max-[680px]:hidden';
   const IMAGE_CLASSES = 'block h-auto w-[min(240px,100%)] rounded-lg bg-white p-3';
-  const HOST_CLASSES = '[overflow-wrap:anywhere] text-[length:0.85rem] text-[var(--text-muted)]';
+  const HOST_CLASSES = 'wrap-anywhere text-[length:0.85rem] text-[var(--text-muted)]';
   const HINT_CLASSES = 'm-0 max-w-[32ch] text-center';
   const RESULT_CLASSES = 'grid justify-items-center gap-4 px-3 py-8 text-center';
 </script>
