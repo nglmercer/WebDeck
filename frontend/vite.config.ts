@@ -54,9 +54,9 @@ export default defineConfig({
   server: {
     proxy: {
       // The backend rejects cross-origin writes; the loopback dev proxy is the trusted same-origin boundary.
-      '/api': { target: 'http://127.0.0.1:5000', headers: { origin: 'http://127.0.0.1:5000' } },
-      '/static': { target: 'http://127.0.0.1:5000', headers: { origin: 'http://127.0.0.1:5000' } },
-      '/socket.io': { target: 'http://127.0.0.1:5000', ws: true, headers: { origin: 'http://127.0.0.1:5000' } },
+      '/api': { target: 'http://127.0.0.1:5000', changeOrigin: true, headers: { origin: 'http://127.0.0.1:5000' } },
+      '/static': { target: 'http://127.0.0.1:5000', changeOrigin: true, headers: { origin: 'http://127.0.0.1:5000' } },
+      '/socket.io': { target: 'http://127.0.0.1:5000', ws: true, changeOrigin: true, headers: { origin: 'http://127.0.0.1:5000' } },
     },
   },
   test: { environment: 'happy-dom', include: ['src/**/*.test.ts'] },
